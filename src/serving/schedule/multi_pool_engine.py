@@ -330,6 +330,7 @@ def run_multi_pool_schedule(
     has_pending_handoffs: Callable[[], bool] | None = None,
     observation_end_time_s: float | None = None,
     on_queue_observation: Callable[[float], None] | None = None,
+    pending_since: Callable[[], tuple[float, ...]] | None = None,
 ) -> ScheduleTrace:
     if not backends:
         raise ValueError("multi-pool schedule requires at least one backend")
@@ -370,6 +371,17 @@ def run_multi_pool_schedule(
     transfers = []
     transfer_ready_at: dict[str, float] = {}
     completed_prefills: dict[tuple[str, str], float] = {}
+    decode_starts = {} if any(getattr(b, "needs_decode_ages", False)
+                              for b in backends.values()) else None
+    handoff_state = any(getattr(b, "needs_handoff_state", False) for b in backends.values())
+    if handoff_state:
+        if (not callable(pending_since) or timing_mode != "device_only" or
+                sorted(b.config.role for b in backends.values()) != ["decode", "prefill"]):
+            raise ValueError("handoff state requires a device-only PD pair")
+        # Batched tail steps bypass the per-plan feedback hook.
+        tail_drain = None
+    p_outstanding = {}
+    copying = set()
     sequence = len(events)
     last_observed_time_s = None
 
@@ -546,6 +558,9 @@ def run_multi_pool_schedule(
                     sequence += 1
                     continue
                 update_value = backends[pool_name].complete_step(step, now)
+                if decode_starts is not None and backends[pool_name].config.role == "decode":
+                    for rid in step.finished_request_ids:
+                        decode_starts.pop(rid, None)
                 scheduler_timing_enabled = (
                     timing_mode == "device_plus_launch_plus_scheduler")
                 if scheduler_timing_enabled:
@@ -588,6 +603,8 @@ def run_multi_pool_schedule(
                 if backend_phase(backends[pool_name].config.role) == "prefill":
                     for request_id in step.finished_request_ids:
                         completed_prefills[(pool_name, request_id)] = completion_time
+                        if handoff_state:
+                            del p_outstanding[request_id]
                 if on_completion is not None:
                     for handoff in on_completion(
                             pool_name, step, completion_time):
@@ -697,6 +714,8 @@ def run_multi_pool_schedule(
                             ))
                             transfer_end_times.append(transfer_end)
                         transfer_end = max(transfer_end_times)
+                        if handoff_state:
+                            copying.add(handoff.request.request_id)
                         route_decisions.append(decision)
                         admitted_request = replace(
                             handoff.request, arrival_time_s=transfer_end)
@@ -711,6 +730,8 @@ def run_multi_pool_schedule(
                 inject_closed_loop_successors(pool_name, step, completion_time)
             elif event_kind == "transfer_completion":
                 destination, request, source = payload
+                if handoff_state:
+                    copying.remove(request.request_id)
                 if destination not in backends:
                     raise ValueError(
                         f"transfer completed for unknown pool {destination!r}")
@@ -720,6 +741,8 @@ def run_multi_pool_schedule(
                 last_admission_at[destination] = now
             elif event_kind == "route_dispatch":
                 destination, request = payload
+                if handoff_state:
+                    p_outstanding[request.request_id] = request.input_tokens
                 if destination not in backends:
                     raise ValueError(
                         f"route dispatched to unknown pool {destination!r}")
@@ -763,9 +786,31 @@ def run_multi_pool_schedule(
             if (not backend.has_work() or cpu_ready_at[pool_name] > now
                     or len(in_flight_by_pool[pool_name]) >= depths[pool_name]):
                 continue
+            if getattr(backend, "needs_decode_feedback", False):
+                destinations = [b for b in backends.values() if b.config.role == "decode"]
+                if len(destinations) != 1:
+                    raise ValueError("cross-pool policy requires one decode destination")
+                pressure = destinations[0].decode_pressure()
+                if getattr(backend, "needs_decode_ages", False):
+                    pressure = dict(counts=pressure, ages=sorted(
+                        round(now - start, 8) for start in decode_starts.values()))
+                backend.set_decode_feedback(pressure, handoff_waiting())
+            if getattr(backend, "needs_handoff_state", False):
+                starts = pending_since()
+                backend.set_handoff_state(dict(
+                    now=now, pending=len(starts), oldest=now-min(starts, default=now),
+                    copying=len(copying), prefill=len(p_outstanding),
+                    prompt=sum(p_outstanding.values())))
             step = backend.plan_step(now)
+            if getattr(backend, "joint_source", False):
+                signal = backend.pd_event_signal()
+                if signal is not None:
+                    destinations[0].pd_event_signal(signal)
             if step is None:
                 continue
+            if decode_starts is not None and backend.config.role == "decode":
+                for request in step.schedule.requests:
+                    decode_starts.setdefault(request.request_id, now)
             scheduler_plan_cpu_s = {
                 "device_only": 0.0,
                 "device_plus_launch": 0.0,

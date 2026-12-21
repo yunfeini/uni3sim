@@ -1,0 +1,5378 @@
+{
+  "cf34_0": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_0_7",
+    "role": "decode"
+  },
+  "cf34_1": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_0_7",
+    "role": "decode"
+  },
+  "cf34_10": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_100": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  },
+  "cf34_101": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  },
+  "cf34_102": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_103": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_104": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_105": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_106": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_107": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_108": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_109": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_11": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_110": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_111": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_112": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_113": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_114": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_115": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_116": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_117": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_118": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_119": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_12": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_120": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_121": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_122": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_123": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_124": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_125": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_126": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 12,
+    "lane": 1,
+    "name": "sg_v30_teacher_10_129",
+    "role": "decode"
+  },
+  "cf34_127": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_11_131",
+    "role": "decode"
+  },
+  "cf34_128": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_11_131",
+    "role": "decode"
+  },
+  "cf34_129": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_13_53",
+    "role": "prefill"
+  },
+  "cf34_13": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_130": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_13_53",
+    "role": "prefill"
+  },
+  "cf34_131": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_13_53",
+    "role": "prefill"
+  },
+  "cf34_132": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_13_53",
+    "role": "prefill"
+  },
+  "cf34_133": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_134": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_135": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_136": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_137": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_138": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_139": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_14": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_140": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_141": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_142": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_143": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_144": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_145": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_146": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_147": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_148": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_149": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_15": {
+    "action": "short",
+    "arm": "AA",
+    "event": 15,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_150": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_151": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_152": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_153": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_154": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_155": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_156": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_157": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_158": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_159": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_16": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_2_53",
+    "role": "prefill"
+  },
+  "cf34_160": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_161": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_162": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 14,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_163": {
+    "action": "short",
+    "arm": "AA",
+    "event": 15,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_164": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 16,
+    "lane": 0,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_165": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_166": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_167": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_168": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_169": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_17": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_2_53",
+    "role": "prefill"
+  },
+  "cf34_170": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_171": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_172": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "prefill"
+  },
+  "cf34_173": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_174": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_175": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_176": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_177": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_178": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_179": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_18": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_2_53",
+    "role": "prefill"
+  },
+  "cf34_180": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_181": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_182": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_183": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_184": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_185": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_186": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_187": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_188": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_189": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_19": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_2_53",
+    "role": "prefill"
+  },
+  "cf34_190": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 12,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_191": {
+    "action": "short",
+    "arm": "AA",
+    "event": 13,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_192": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_193": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_194": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 14,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_195": {
+    "action": "short",
+    "arm": "AA",
+    "event": 15,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_196": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 16,
+    "lane": 1,
+    "name": "sg_v30_teacher_14_31",
+    "role": "decode"
+  },
+  "cf34_197": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_15_46",
+    "role": "decode"
+  },
+  "cf34_198": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_15_46",
+    "role": "decode"
+  },
+  "cf34_199": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_15_46",
+    "role": "decode"
+  },
+  "cf34_2": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_0_7",
+    "role": "decode"
+  },
+  "cf34_20": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_200": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_15_46",
+    "role": "decode"
+  },
+  "cf34_201": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_202": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_203": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_204": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_205": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_206": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_207": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_208": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_209": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_21": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_210": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_211": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_212": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_213": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_214": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_215": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_16_58",
+    "role": "decode"
+  },
+  "cf34_216": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_17_119",
+    "role": "prefill"
+  },
+  "cf34_217": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_17_119",
+    "role": "prefill"
+  },
+  "cf34_218": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_17_119",
+    "role": "prefill"
+  },
+  "cf34_219": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_17_119",
+    "role": "prefill"
+  },
+  "cf34_22": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_220": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_17_119",
+    "role": "prefill"
+  },
+  "cf34_221": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_17_119",
+    "role": "prefill"
+  },
+  "cf34_222": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_17_119",
+    "role": "prefill"
+  },
+  "cf34_223": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_17_119",
+    "role": "prefill"
+  },
+  "cf34_224": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_17_119",
+    "role": "decode"
+  },
+  "cf34_225": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_18_74",
+    "role": "decode"
+  },
+  "cf34_226": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_227": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_228": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_229": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_23": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_230": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_231": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_232": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_233": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_234": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_235": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_236": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_237": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_238": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_239": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 15,
+    "lane": 0,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_24": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_240": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_241": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_242": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_243": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_244": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_245": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_246": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_247": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_248": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_249": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_25": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_250": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_251": {
+    "action": "short",
+    "arm": "AA",
+    "event": 15,
+    "lane": 1,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_252": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_253": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_254": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_255": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_256": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_257": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_258": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_259": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_26": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_260": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 2,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_261": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_262": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_263": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_264": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_265": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_266": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_267": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_268": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_269": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_27": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_270": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_271": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_272": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_273": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_274": {
+    "action": "short",
+    "arm": "AA",
+    "event": 13,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_275": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 14,
+    "lane": 3,
+    "name": "sg_v30_teacher_19_19",
+    "role": "decode"
+  },
+  "cf34_276": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_277": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_278": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_279": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_28": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_280": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_281": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_282": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_283": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_284": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_285": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_286": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_287": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_288": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_289": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_29": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_3_31",
+    "role": "decode"
+  },
+  "cf34_290": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_291": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_292": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_293": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_294": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_295": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_296": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_297": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_298": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_299": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_3": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_0_7",
+    "role": "decode"
+  },
+  "cf34_30": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_300": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_301": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_302": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 0,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_303": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_304": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_305": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_306": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_307": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_308": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_309": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_31": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_310": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_311": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_312": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_313": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_314": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_315": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_316": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_317": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_318": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_319": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_32": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_320": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_321": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_322": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_323": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_324": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_325": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_326": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_327": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_328": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_329": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_33": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_330": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_331": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_332": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 14,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_333": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 15,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_334": {
+    "action": "short",
+    "arm": "AA",
+    "event": 16,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_335": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 17,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_336": {
+    "action": "short",
+    "arm": "AA",
+    "event": 18,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_337": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 19,
+    "lane": 1,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_338": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_339": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_34": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_340": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_341": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_342": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_343": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_344": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_345": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_346": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_347": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_348": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_349": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_35": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_350": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_351": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_352": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_353": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_354": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_355": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_356": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_357": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_358": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_359": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_36": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_360": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_361": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_362": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_363": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_364": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 12,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_365": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_366": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 14,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_367": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 15,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_368": {
+    "action": "short",
+    "arm": "AA",
+    "event": 16,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_369": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 17,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_37": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_370": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 18,
+    "lane": 2,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_371": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_372": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_373": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_374": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_375": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_376": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_377": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_378": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_379": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_38": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_380": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_381": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_382": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_383": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_384": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_385": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_386": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "prefill"
+  },
+  "cf34_387": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_388": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_389": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_39": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_390": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_391": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_392": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_393": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_394": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_395": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_396": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_397": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_398": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_399": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_4": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_40": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_400": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_401": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_402": {
+    "action": "short",
+    "arm": "AA",
+    "event": 15,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_403": {
+    "action": "short",
+    "arm": "AA",
+    "event": 16,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_404": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 17,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_405": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 18,
+    "lane": 3,
+    "name": "sg_v30_teacher_20_129",
+    "role": "decode"
+  },
+  "cf34_406": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_407": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_408": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_409": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_41": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_410": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_411": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_412": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_413": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_414": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_415": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_416": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_417": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_418": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "prefill"
+  },
+  "cf34_419": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_42": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_420": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_421": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_422": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_423": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_424": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_425": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_426": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_427": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_428": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_429": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_43": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_430": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_431": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_432": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_433": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_434": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 1,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_435": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_436": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_437": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 2,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_438": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 2,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_439": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 2,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_44": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 0,
+    "name": "sg_v30_teacher_4_83",
+    "role": "decode"
+  },
+  "cf34_440": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 2,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_441": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "prefill"
+  },
+  "cf34_442": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_443": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_444": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_445": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_446": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_447": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_448": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_449": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_45": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_450": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_451": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_452": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_453": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_454": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_455": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_456": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_457": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_458": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 3,
+    "name": "sg_v30_teacher_22_7",
+    "role": "decode"
+  },
+  "cf34_459": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_46": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_460": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_461": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_462": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_463": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_464": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_465": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_466": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_467": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_468": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_469": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_47": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_470": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_471": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_472": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_473": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_474": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_475": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_476": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_477": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_478": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 12,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_479": {
+    "action": "short",
+    "arm": "AA",
+    "event": 13,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_48": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_480": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 14,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_481": {
+    "action": "short",
+    "arm": "AA",
+    "event": 15,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_482": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 15,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_483": {
+    "action": "short",
+    "arm": "AA",
+    "event": 16,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_484": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 16,
+    "lane": 0,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_485": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_486": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_487": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_488": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_489": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_49": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_490": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_491": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_492": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_493": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_494": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_495": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_496": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_497": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_498": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_499": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_5": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_50": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_500": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_501": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_502": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_503": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 12,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_504": {
+    "action": "short",
+    "arm": "AA",
+    "event": 13,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_505": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_506": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_507": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 15,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_508": {
+    "action": "short",
+    "arm": "AA",
+    "event": 16,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_509": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 17,
+    "lane": 1,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_51": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_510": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_511": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_512": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_513": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_514": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_515": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_516": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_517": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_518": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_519": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_52": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_520": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_521": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_522": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_523": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_524": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 12,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_525": {
+    "action": "short",
+    "arm": "AA",
+    "event": 13,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_526": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_527": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 14,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_528": {
+    "action": "short",
+    "arm": "AA",
+    "event": 15,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_529": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 15,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_53": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_530": {
+    "action": "short",
+    "arm": "AA",
+    "event": 16,
+    "lane": 2,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_531": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_532": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_533": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_534": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_535": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_536": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_537": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_538": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_539": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_54": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "prefill"
+  },
+  "cf34_540": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_541": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_542": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_543": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_544": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_545": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_546": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_547": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_548": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_549": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 15,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_55": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_550": {
+    "action": "short",
+    "arm": "AA",
+    "event": 16,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_551": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 16,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_552": {
+    "action": "short",
+    "arm": "AA",
+    "event": 17,
+    "lane": 3,
+    "name": "sg_v30_teacher_23_60",
+    "role": "decode"
+  },
+  "cf34_553": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "prefill"
+  },
+  "cf34_554": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "prefill"
+  },
+  "cf34_555": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_556": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_557": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_558": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_559": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_56": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_560": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_561": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_562": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_563": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_564": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_565": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_566": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_567": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_568": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_569": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_57": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_570": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_571": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_572": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_573": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_574": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_575": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_576": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_577": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_578": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_579": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_58": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_580": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_581": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_582": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_583": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_584": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_585": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_586": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_587": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_588": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_589": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_59": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_590": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 2,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_591": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_592": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_593": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_594": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_595": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_596": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_597": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_598": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_599": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_6": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_60": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_600": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_25_46",
+    "role": "decode"
+  },
+  "cf34_601": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_602": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_603": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_604": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_605": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_606": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_607": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_608": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_609": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_61": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_610": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_611": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_612": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_613": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_614": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_615": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_616": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_617": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_618": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_619": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_62": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_620": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_621": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_622": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_623": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_624": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_625": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_626": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_627": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_628": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_629": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_63": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_630": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_631": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_632": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_633": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_634": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 1,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_635": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_636": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_637": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_638": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_639": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_64": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_640": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_641": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_642": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_643": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_644": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_645": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 4,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_646": {
+    "action": "short",
+    "arm": "AA",
+    "event": 5,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_647": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_648": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 2,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_649": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_65": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_650": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_651": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_652": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "prefill"
+  },
+  "cf34_653": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_654": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_655": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_656": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 1,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_657": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_658": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_659": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_66": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_660": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_661": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_662": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 5,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_663": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_664": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 6,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_665": {
+    "action": "short",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_666": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_667": {
+    "action": "short",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_668": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 8,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_669": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_67": {
+    "action": "short",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_670": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_671": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 3,
+    "name": "sg_v30_teacher_26_58",
+    "role": "decode"
+  },
+  "cf34_68": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 9,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_69": {
+    "action": "short",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_7": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_70": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 10,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_71": {
+    "action": "short",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_72": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 11,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_73": {
+    "action": "short",
+    "arm": "AA",
+    "event": 12,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_74": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 13,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_75": {
+    "action": "short",
+    "arm": "AA",
+    "event": 14,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_76": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 14,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_77": {
+    "action": "short",
+    "arm": "AA",
+    "event": 15,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_78": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 15,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_79": {
+    "action": "short",
+    "arm": "AA",
+    "event": 16,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_8": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_80": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 16,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_81": {
+    "action": "short",
+    "arm": "AA",
+    "event": 17,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_82": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 18,
+    "lane": 0,
+    "name": "sg_v30_teacher_5_46",
+    "role": "decode"
+  },
+  "cf34_83": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_6_58",
+    "role": "decode"
+  },
+  "cf34_84": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "prefill"
+  },
+  "cf34_85": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "prefill"
+  },
+  "cf34_86": {
+    "action": "short",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "decode"
+  },
+  "cf34_87": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "decode"
+  },
+  "cf34_88": {
+    "action": "short",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "decode"
+  },
+  "cf34_89": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "decode"
+  },
+  "cf34_9": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_1_60",
+    "role": "decode"
+  },
+  "cf34_90": {
+    "action": "short",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "decode"
+  },
+  "cf34_91": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "decode"
+  },
+  "cf34_92": {
+    "action": "short",
+    "arm": "AA",
+    "event": 4,
+    "lane": 0,
+    "name": "sg_v30_teacher_8_74",
+    "role": "decode"
+  },
+  "cf34_93": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 0,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  },
+  "cf34_94": {
+    "action": "short",
+    "arm": "AA",
+    "event": 6,
+    "lane": 0,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  },
+  "cf34_95": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 7,
+    "lane": 0,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  },
+  "cf34_96": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 0,
+    "lane": 1,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  },
+  "cf34_97": {
+    "action": "short",
+    "arm": "AA",
+    "event": 1,
+    "lane": 1,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  },
+  "cf34_98": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 2,
+    "lane": 1,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  },
+  "cf34_99": {
+    "action": "swap",
+    "arm": "AA",
+    "event": 3,
+    "lane": 1,
+    "name": "sg_v30_teacher_9_19",
+    "role": "decode"
+  }
+}

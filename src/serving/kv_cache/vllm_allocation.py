@@ -20,7 +20,9 @@ from src.serving.workload.model_config import (
 )
 
 
-_ALLOCATOR_TIMEOUT_S = 60.0
+_ALLOCATOR_TIMEOUT_S = int(os.environ.get("UNI3SIM_ALLOCATOR_TIMEOUT_S", "60"))
+if _ALLOCATOR_TIMEOUT_S <= 0:
+    raise ValueError("UNI3SIM_ALLOCATOR_TIMEOUT_S must be positive")
 _ALLOCATOR_SYMBOL = "vllm.v1.core.kv_cache_utils.get_kv_cache_configs"
 _SCHEDULER_CONFIG_SYMBOL = (
     "vllm.v1.core.kv_cache_utils.generate_scheduler_kv_cache_config")
@@ -1495,7 +1497,7 @@ def allocate_vllm_kv_cache(
             process.terminate()
             process.join(5.0)
             raise TimeoutError(
-                "pinned vLLM KV allocator did not respond within 60 seconds")
+                f"pinned vLLM KV allocator did not respond within {_ALLOCATOR_TIMEOUT_S} seconds")
         response = parent_connection.recv()
     finally:
         parent_connection.close()

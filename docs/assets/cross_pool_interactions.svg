@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 565" font-family="system-ui,sans-serif" font-size="14" fill="#192f43">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="24" y="33" font-size="21" font-weight="bold">P 池单次改为短输入优先的奖励变化</text>
+<circle cx="30" cy="62" r="5" fill="#006e86"/><text x="44" y="67">D 池先来先服务</text>
+<rect x="209" y="57" width="10" height="10" fill="#b73c28"/><text x="228" y="67">D 池短剩余优先</text>
+<text x="895" y="67" text-anchor="end">正值表示本次调整有利</text>
+<path d="M190 99 V519" stroke="#dfe5e9"/><text x="190" y="93" text-anchor="middle">-0.050</text>
+<path d="M340 99 V519" stroke="#dfe5e9"/><text x="340" y="93" text-anchor="middle">-0.025</text>
+<path d="M490 99 V519" stroke="#435062"/><text x="490" y="93" text-anchor="middle">0.000</text>
+<path d="M640 99 V519" stroke="#dfe5e9"/><text x="640" y="93" text-anchor="middle">0.025</text>
+<path d="M790 99 V519" stroke="#dfe5e9"/><text x="790" y="93" text-anchor="middle">0.050</text>
+<g><title>azure #1 · +0.010377 / +0.003708</title><text x="24" y="123">azure  #1</text><path d="M552.2638551686052 116 L512.2507216919914 120" stroke="#8897a8" stroke-width="2"/><circle cx="552.2638551686052" cy="116" r="5" fill="#006e86"/><rect x="508.25072169199143" y="116" width="8" height="8" fill="#b73c28"/></g>
+<g><title>azure #2 · -0.000000 / -0.000000</title><text x="24" y="160">azure  #2</text><path d="M490.0 153 L490.0 157" stroke="#8897a8" stroke-width="2"/><circle cx="490.0" cy="153" r="5" fill="#006e86"/><rect x="486.0" y="153" width="8" height="8" fill="#b73c28"/></g>
+<g><title>azure #3 · -0.006982 / -0.011066</title><text x="24" y="197">azure  #3</text><path d="M448.1090530891503 190 L423.6015734639178 194" stroke="#8897a8" stroke-width="2"/><circle cx="448.1090530891503" cy="190" r="5" fill="#006e86"/><rect x="419.6015734639178" y="190" width="8" height="8" fill="#b73c28"/></g>
+<rect y="212" width="920" height="34" fill="#f4b83b" opacity=".16"/><text x="834" y="234" font-weight="bold">反转</text>
+<g><title>azure #4 · +0.000922 / -0.012153</title><text x="24" y="234">azure  #4</text><path d="M495.5332691147785 227 L417.08226048669707 231" stroke="#8897a8" stroke-width="2"/><circle cx="495.5332691147785" cy="227" r="5" fill="#006e86"/><rect x="413.08226048669707" y="227" width="8" height="8" fill="#b73c28"/></g>
+<rect y="249" width="920" height="34" fill="#f4b83b" opacity=".16"/><text x="834" y="271" font-weight="bold">反转</text>
+<g><title>azure #5 · -0.006852 / +0.009216</title><text x="24" y="271">azure  #5</text><path d="M448.88590772964653 264 L545.2950253973354 268" stroke="#8897a8" stroke-width="2"/><circle cx="448.88590772964653" cy="264" r="5" fill="#006e86"/><rect x="541.2950253973354" y="264" width="8" height="8" fill="#b73c28"/></g>
+<g><title>burstgpt2 #1 · -0.000000 / -0.000000</title><text x="24" y="308">burstgpt2  #1</text><path d="M490.0 301 L490.0 305" stroke="#8897a8" stroke-width="2"/><circle cx="490.0" cy="301" r="5" fill="#006e86"/><rect x="486.0" y="301" width="8" height="8" fill="#b73c28"/></g>
+<g><title>burstgpt2 #2 · -0.016755 / -0.043285</title><text x="24" y="345">burstgpt2  #2</text><path d="M389.46967468395076 338 L230.28987154837523 342" stroke="#8897a8" stroke-width="2"/><circle cx="389.46967468395076" cy="338" r="5" fill="#006e86"/><rect x="226.28987154837523" y="338" width="8" height="8" fill="#b73c28"/></g>
+<g><title>burstgpt2 #3 · +0.000001 / +0.000002</title><text x="24" y="382">burstgpt2  #3</text><path d="M490.0076829489157 375 L490.01024393187674 379" stroke="#8897a8" stroke-width="2"/><circle cx="490.0076829489157" cy="375" r="5" fill="#006e86"/><rect x="486.01024393187674" y="375" width="8" height="8" fill="#b73c28"/></g>
+<rect y="397" width="920" height="34" fill="#f4b83b" opacity=".16"/><text x="834" y="419" font-weight="bold">反转</text>
+<g><title>burstgpt2 #4 · +0.006088 / -0.021425</title><text x="24" y="419">burstgpt2  #4</text><path d="M526.5279656128008 412 L361.44914979767464 416" stroke="#8897a8" stroke-width="2"/><circle cx="526.5279656128008" cy="412" r="5" fill="#006e86"/><rect x="357.44914979767464" y="412" width="8" height="8" fill="#b73c28"/></g>
+<g><title>burstgpt2 #5 · +0.017841 / +0.014874</title><text x="24" y="456">burstgpt2  #5</text><path d="M597.0488350904624 449 L579.2461807324436 453" stroke="#8897a8" stroke-width="2"/><circle cx="597.0488350904624" cy="449" r="5" fill="#006e86"/><rect x="575.2461807324436" y="449" width="8" height="8" fill="#b73c28"/></g>
+<g><title>burstgpt2 #6 · -0.001400 / -0.001403</title><text x="24" y="493">burstgpt2  #6</text><path d="M481.5986880606784 486 L481.58356616934265 490" stroke="#8897a8" stroke-width="2"/><circle cx="481.5986880606784" cy="486" r="5" fill="#006e86"/><rect x="477.58356616934265" y="486" width="8" height="8" fill="#b73c28"/></g>
+<text x="24" y="549">编号从 1 开始。高亮行表示两侧相对奖励变化均达到 0.01% 且方向相反。</text></svg>

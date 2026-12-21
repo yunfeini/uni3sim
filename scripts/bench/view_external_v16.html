@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNI3SIM · 外部负载对照</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 system-ui,sans-serif;color:#163248;background:#f1f5f7;margin:0;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1230px;margin:auto;padding:22px 24px}header{background:#102b40;color:white}
+h1{font-size:clamp(22px,3vw,33px);margin:6px 0}small{font-size:13px}header small{letter-spacing:2px;color:#99dfcd}
+nav{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 15px}label{font-size:13px;color:#456076}select{display:block;background:white;border:1px solid #b8cbd5;border-radius:6px;padding:9px;color:#123149;font-size:15px}select:disabled{color:#647682;background:#e8eef1}
+article{border:1px solid #dae4e9;background:white;border-radius:11px;margin:18px 0;overflow:hidden}
+h2{font-size:21px;margin:0}h2 small{color:#567286;font-weight:400;margin-left:12px}.head{padding:14px 20px;border-bottom:1px solid #e3eaee}
+.content{display:grid;grid-template-columns:1.1fr 2fr;gap:24px;padding:16px 20px}.bars{padding-top:3px}
+.bar{display:grid;grid-template-columns:86px 1fr 74px;align-items:center;font-size:13px;gap:8px;margin:10px 0}.bar div{height:13px;background:#edf2f4}.bar i{display:block;height:100%}.bar span{text-align:right}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:7px 9px;border-bottom:1px solid #e5edf0}th{font-size:12px;color:#46637a}td:first-child,th:first-child{text-align:left}
+.best{background:#def4eb;color:#046552;font-weight:600}.delta{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e6edf2}
+.delta div{text-align:center;padding:10px;font-size:13px}.delta b{display:block;font-size:17px}.pos{color:#09715f;background:#ecf8f3}.neg{color:#a34419;background:#fff3ec}
+p{margin:7px 0;color:#486176;font-size:14px}summary{cursor:pointer;font-weight:600}
+@media(max-width:950px){.content{grid-template-columns:1fr}.delta{grid-template-columns:repeat(3,1fr)}main{padding:15px 10px}}@media print{article{break-inside:avoid}body{print-color-adjust:exact}}
+</style>
+<header><div><small>UNI3SIM　/　QWEN3-4B　·　EXTERNAL BENCHMARK</small><h1>BurstGPT 与 Azure 调度对比</h1>冻结策略　·　PD 分离 V16-PG　/　PD 共置 V10-Joint</div></header>
+<main>
+<nav>
+<label>实验<select id="mode"><option value="External">短窗冷启动</option><option value="Cold">预热对照组 · 冷启动</option><option value="Warm">预热后 · 分离 Q1</option></select></label>
+<label>部署<select id="deploy"><option value="pd_disagg">PD 分离</option><option value="colocated">PD 共置</option></select></label>
+<label>队列<select id="queue"><option value="">全部</option><option value="1">Q1</option><option value="2">Q2</option></select></label>
+<label>负载<select id="load"><option value="">全部</option><option value="low">低</option><option value="high">高</option></select></label>
+<label>窗口起点<select id="slice"><option value="">全部</option><option>1000</option><option>1500</option></select></label>
+<label>指标组<select id="set"><option value="main">常用指标</option><option value="tails">分位数与请求吞吐</option></select></label>
+<label>横条指标<select id="metric"><option>平均 E2E</option><option>E2E P99</option><option>输出 TPS</option><option>TTFT</option><option>TPOT</option></select></label>
+<label>相对变化基线<select id="ref"><option>UniBoost</option><option>FCFS</option><option>SJF</option></select></label>
+</nav>
+<p id="note"></p><p>延迟单位 ms，输出 TPS 单位 token/s，请求吞吐单位请求/s。每窗 24 条请求。各条件等权，P99 在条件内计算。绿色单元格标记未舍入的最优值，横条从零开始。</p>
+<p id="desc"></p>
+<div id="cards" aria-live="polite"></div>
+<details><summary>展开逐条件原始数据</summary><div class="scroll"><table id="raw"></table></div></details>
+<p>Q2 为两个独立副本，服务容量也增加。六份外测窗口重复用于不同条件，短窗口的 P99 易受个别请求影响。仿真计时仅用于开发对比。</p>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), avg=xs=>xs.reduce((s,v)=>s+v,0)/xs.length,
+ primary=['e2e_ms','p99_ms','out_tps','ttft_ms','tpot_ms'],standard=['E2E mean ↓','E2E P99 ↓','TPS ↑','TTFT ↓','TPOT ↓'],
+ sources={burstgpt2_full:'BurstGPT2',burstgpt3_full:'BurstGPT3',azure_full:'Azure'},fmt=(v,i)=>v.toFixed(i===4?3:2),
+ head=(xs,labels)=>'<tr>'+xs.concat(labels).map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+function draw(){
+ const mode=el('mode').value,limited=mode!=='External',warm=mode==='Warm';
+ for(const [id,v] of Object.entries({deploy:'pd_disagg',queue:'1',slice:'1500',ref:'UniBoost'})){
+  el(id).disabled=limited;if(limited)el(id).value=v;
+ }
+ el('set').disabled=warm;
+ if(warm)el('set').value='main';
+ const tails=el('set').value==='tails',keys=tails?['p50_ms','p95_ms','req_s','ttft_p99_ms','tpot_p99_ms']:primary,
+ labels=tails?['E2E P50 ↓','E2E P95 ↓','请求/s ↑','TTFT P99 ↓','TPOT P99 ↓']:standard;
+ Array.from(el('metric').options).forEach((opt,i)=>opt.textContent=labels[i]);
+ const val=id=>el(id).value,actor=val('deploy')==='pd_disagg'?'V16-PG':'V10-Joint',ref=val('ref'),i=el('metric').selectedIndex;
+ const rows=data.filter(r=>r.suite===(warm?'Warm':'External')&&r.scenario===val('deploy')&&(!val('queue')||r.queues===val('queue'))&&(!val('load')||r.load===val('load'))&&(!val('slice')||r.slice===val('slice'))&&(!limited||[actor,ref].includes(r.method)));
+ el('note').textContent=warm?'双方先回放相同的 12 条历史请求，120 秒后只对测试窗口计分。此图仅对照 V16-PG 和 UniBoost。预热记录只保存常用指标。':(limited?'与预热后相同的计分请求，双方从零启动。':'短窗在 10 秒前结束，UniBoost 的 γ 保持初值 0.1。');
+ el('desc').textContent='下方色块为 '+actor+' 相对 '+ref+' 的变化。逐条件先算百分比，再取平均。绿色为改善，橙色为回退。';
+ el('cards').innerHTML=Object.entries(sources).map(([ds,name])=>{
+  const group=rows.filter(r=>r.source===ds),by=m=>group.filter(r=>r.method===m),ms=limited?[actor,ref]:[actor,'UniBoost','FCFS','SJF'];
+  const vals=ms.map(m=>keys.map(k=>avg(by(m).map(r=>r[k])))),best=keys.map((k,j)=>(j===2?Math.max:Math.min)(...vals.map(a=>a[j])));
+  const pairs=by(actor).map(a=>[a,by(ref).find(b=>['slice','load','queues'].every(k=>a[k]===b[k]))]);
+  const changes=keys.map(k=>avg(pairs.map(([a,b])=>100*(a[k]/b[k]-1))));
+  const bars=ms.map((m,n)=>'<div class="bar">'+m+'<div><i style="background:'+['#087e70','#396997','#98adb8','#b58745'][n]+';width:'+vals[n][i]/Math.max(...vals.map(a=>a[i]))*100+'%"></i></div><span>'+fmt(vals[n][i],i)+'</span></div>').join('');
+  const table=ms.map((m,n)=>'<tr><td>'+m+'</td>'+vals[n].map((v,j)=>'<td title="'+v+'" class="'+(Math.abs(v-best[j])<1e-9?'best':'')+'">'+fmt(v,j)+'</td>').join('')+'</tr>').join('');
+  const diff=changes.map((v,j)=>'<div class="'+(Math.abs(v)<.0005?'':(j===2?v>0:v<0)?'pos':'neg')+'">'+labels[j]+'<b>'+(Math.abs(v)<.0005?'≈0%':(v>0?'+':'')+v.toFixed(3)+'%')+'</b></div>').join('');
+  return '<article><div class="head"><h2>'+name+'<small>'+pairs.length+' 个条件 · 速率系数 '+[...new Set(group.map(r=>+r.scale))].sort((a,b)=>a-b).join(' / ')+'</small></h2></div><div class="content"><div class="bars"><small>'+labels[i]+'</small>'+bars+'</div><div class="scroll"><table>'+head(['算法'],labels)+table+'</table></div></div><div class="delta">'+diff+'</div></article>';
+ }).join('');
+ el('raw').innerHTML=head(['来源','窗口','队列','负载','算法'],labels)+rows.map(r=>'<tr>'+[sources[r.source],r.slice,'Q'+r.queues,r.load,r.method,...keys.map((k,j)=>fmt(r[k],j))].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+}
+document.querySelectorAll('select').forEach(x=>x.addEventListener('change',draw));draw();
+</script></html>

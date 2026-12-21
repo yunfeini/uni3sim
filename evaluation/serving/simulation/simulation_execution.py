@@ -1330,10 +1330,20 @@ def run_single(args) -> dict:
                 else None
             )
         if args.backend == "vllm":
+            if args.scheduling_policy_config is None:
+                scheduling_policy_config = None
+            else:
+                scheduling_policy_config = json.loads(
+                    args.scheduling_policy_config)
+                if not isinstance(scheduling_policy_config, dict):
+                    raise ValueError(
+                        "--scheduling-policy-config must be a JSON object")
             return VLLMBackend.from_model(
                 config,
                 VLLMSchedulerConfig(
                     args.model,
+                    scheduling_policy=args.scheduling_policy,
+                    scheduling_policy_config=scheduling_policy_config,
                     tensor_parallel_size=tp_size,
                     pipeline_parallel_size=pp_size,
                     enable_expert_parallel=args.enable_expert_parallel,
@@ -2337,6 +2347,40 @@ def run_single(args) -> dict:
         deployment,
         scheduler_runtime,
     )
+    if args.backend == "vllm":
+        pools = dict(locals().get("backends") or {})
+        single_backend = locals().get("backend")
+        if (single_backend is not None and "main" in scheduler_runtime
+                and "main" not in pools):
+            pools["main"] = single_backend
+        for pool_name, backend in pools.items():
+            policy_stats_source = getattr(
+                backend, "scheduling_policy_stats", None)
+            if policy_stats_source is None:
+                continue
+            try:
+                policy_stats = policy_stats_source()
+            except NotImplementedError:
+                continue
+            runtime_entry = scheduler_runtime.get(pool_name)
+            if isinstance(runtime_entry, dict):
+                runtime_entry["scheduling_policy"] = policy_stats
+        if (args.deployment == "pd_disagg" and args.scheduling_policy_config
+                and json.loads(args.scheduling_policy_config).get("phase_gate", {}).get("audit_pd_times")):
+            from src.serving.schedule.policy.pd_times import aggregate
+            scheduler_runtime["prefill-0"]["scheduling_policy"]["pd_times"] = aggregate(requests, result)
+        if (args.deployment == "pd_disagg" and args.scheduling_policy_config
+                and json.loads(args.scheduling_policy_config).get("audit_pd_paths")):
+            from src.serving.schedule.policy.pd_times import request_paths
+            scheduler_runtime["prefill-0"]["scheduling_policy"]["pd_paths"] = request_paths(requests, result)
+    if getattr(args, "audit_pd_paths", False):
+        from src.serving.schedule.policy.pd_times import request_paths
+        scheduler_runtime["prefill-0"]["audit_paths"] = request_paths(requests, result)
+    if getattr(args, "period_summary", None):
+        from evaluation.serving.simulation.period_summary import summarize
+        key = "prefill-0" if args.deployment == "pd_disagg" else "main"
+        scheduler_runtime[key]["period_summary"] = summarize(
+            requests, result.metrics.requests, json.loads(args.period_summary))
     payload = {
         "version": result_version,
         "backend": args.backend,

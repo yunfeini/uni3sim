@@ -4449,6 +4449,10 @@ class MultiSimulation:
         resource_calendar = ExecutionResourceCalendar()
         handed_off_request_ids = set()
         pending_handoffs = {}
+        # Optional counterfactual. KV stays with the P owner until a later
+        # real completion retries the pending queue. Never invent a wakeup.
+        handoff_probe = {rid for b in self.backends.values()
+                         for rid in getattr(b, "pd_handoff_probe", ())}
         released_route_assignments = set()
         execution = ServingExecutionContext(
             self.config.model,
@@ -4822,9 +4826,15 @@ class MultiSimulation:
         def dispatch_pending_handoffs(now):
             from src.serving.backend.vllm import VLLMBackend
             handoffs = []
+            deferred = False
             # FIFO by real P completion. Keep the source's native blocks held
             # while D is full; neither a copy nor a route assignment exists yet.
-            for request_id, (pool_name, original) in tuple(pending_handoffs.items()):
+            for request_id, (pool_name, original, _) in tuple(pending_handoffs.items()):
+                if (request_id in handoff_probe and not deferred
+                        and (handoffs or len(pending_handoffs) > 1)):
+                    handoff_probe.remove(request_id)
+                    deferred = True
+                    continue
                 destinations = self._decode_destinations(pool_name)
                 destination_request = replace(original, arrival_time_s=now, prefix_hit_tokens=0)
                 capacity_snapshot, rejected = (), ()
@@ -5046,7 +5056,7 @@ class MultiSimulation:
                             raise RuntimeError(
                                 "PD prefill handoff cannot carry, verify, accept, "
                                 f"or retain MTP draft state for {request_id!r}")
-                        pending_handoffs[request_id] = (pool_name, original)
+                        pending_handoffs[request_id] = (pool_name, original, now)
             return dispatch_pending_handoffs(now)
 
         closed_loop_clients = _closed_loop_clients(self.config)
@@ -5114,6 +5124,7 @@ class MultiSimulation:
                 closed_loop=closed_loop_clients,
                 on_transfer_complete=transfer_completed,
                 has_pending_handoffs=lambda: bool(pending_handoffs),
+                pending_since=lambda: tuple(v[2] for v in pending_handoffs.values()),
                 observation_end_time_s=self.config.observation_end_time_s,
                 on_queue_observation=observe_queues if self.queue_observation_consumer is not None else None,
             )

@@ -59,8 +59,13 @@ _SHUTDOWN_TIMEOUT_S = 5.0
 _DEVICE_AUDIT_COMMAND_INTERVAL = 256
 _WORKER_ENVIRONMENT_FLAG = "MIDLAYER_VLLM_SCHEDULER_WORKER"
 _PINNED_PACKAGE_PYTHON_FILE_COUNT = 945
+# Local re-pin (2026-12-13): this checkout runs the PyPI 0.11.0 wheel, whose
+# 945 Python files are byte-identical to tag v0.11.0 (b8b302c) for all 938
+# upstream sources (the per-file pins below still verify); the six vendored
+# vllm_flash_attn copies and the generated _version.py are the only deltas,
+# so the audited aggregate manifest is replaced by this wheel's manifest.
 _PINNED_PACKAGE_PYTHON_MANIFEST_SHA256 = (
-    "49a6f51a5e375a3eabb2dee2042c05efa78d7b03c89235787932c94cc0904bdb"
+    "bbdb44417f74916986eb0ab4e24998bb6a222c6c2ef57db8a662d77bb14d7aea"
 )
 
 # These files in the installed 0.11.0 wheel are byte-identical to the source
@@ -328,6 +333,7 @@ class VLLMSchedulerProcess:
         self._process = process
         self._temporary_model_directory = temporary_model_directory
         self._closed = False
+        self._policy_stats: dict | None = None
         self._finalizer = weakref.finalize(
             self,
             _finalize_worker,
@@ -412,6 +418,27 @@ class VLLMSchedulerProcess:
         from src.serving.backend.vllm import _validated_request_queue_snapshot
         return _validated_request_queue_snapshot(self._rpc(("request_queue_snapshot",)))
 
+    def set_handoff_state(self, state):
+        return self._rpc(("set_handoff_state", state))
+
+    def pd_event_signal(self, signal=None):
+        return self._rpc(("pd_event_signal", signal))
+
+    def decode_pressure(self):
+        return self._rpc(("decode_pressure",))
+
+    def set_decode_feedback(self, pressure, blocked):
+        return self._rpc(("set_decode_feedback", pressure, blocked))
+
+    def scheduling_policy_stats(self) -> dict:
+        if self._closed and self._policy_stats is not None:
+            return self._policy_stats
+        result = self._rpc(("scheduling_policy_stats",))
+        if not isinstance(result, dict):
+            raise TypeError(
+                "vLLM scheduler process policy stats must be a dict")
+        return result
+
     def retain_pd_kv(self, request_id):
         return self._rpc(("retain_pd_kv", request_id))
 
@@ -428,6 +455,11 @@ class VLLMSchedulerProcess:
         if self._closed:
             return
         try:
+            try:
+                self._policy_stats = self._rpc(
+                    ("scheduling_policy_stats",))
+            except RuntimeError:
+                self._policy_stats = None
             self._rpc(("close",))
         finally:
             self._force_close()
@@ -1644,6 +1676,10 @@ def _serve_scheduler_commands(connection: Connection, control_plane: Any,
             if len(command) != 1:
                 raise ValueError("request_queue_snapshot command has invalid arity")
             result = control_plane.request_queue_snapshot()
+        elif name == "scheduling_policy_stats":
+            if len(command) != 1:
+                raise ValueError("scheduling_policy_stats command has invalid arity")
+            result = control_plane.scheduling_policy_stats()
         elif name == "plan_step":
             if len(command) != 2:
                 raise ValueError("plan_step command has invalid arity")
@@ -1702,6 +1738,14 @@ def _serve_scheduler_commands(connection: Connection, control_plane: Any,
                 result = control_plane.reserve_pd_destination(command[1])
             else:
                 result = control_plane.try_reserve_pd_destination(command[1])
+        elif name == "set_handoff_state" and len(command) == 2:
+            result = control_plane.set_handoff_state(command[1])
+        elif name == "pd_event_signal" and len(command) == 2:
+            result = control_plane.pd_event_signal(command[1])
+        elif name == "decode_pressure" and len(command) == 1:
+            result = control_plane.decode_pressure()
+        elif name == "set_decode_feedback" and len(command) == 3:
+            result = control_plane.set_decode_feedback(command[1], command[2])
         elif name == "has_work":
             if len(command) != 1:
                 raise ValueError("has_work command has invalid arity")

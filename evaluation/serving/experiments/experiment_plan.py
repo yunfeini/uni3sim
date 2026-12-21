@@ -100,6 +100,7 @@ _SIMULATION_PREVIEW_FIELDS = (
     "ffn_tp_size", "num_prefill_instances", "num_decode_instances", "enable_expert_parallel",
     "vllm_async_scheduling", "mtp_num_speculative_tokens",
     "vllm_scheduler_version", "attention_kv_layout", "attention_kv_distribution",
+    "scheduling_policy",
 )
 
 

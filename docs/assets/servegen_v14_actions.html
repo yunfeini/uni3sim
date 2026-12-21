@@ -1,0 +1,648 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ServeGen V14 · 何时缩小 Prefill 批次</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 system-ui,sans-serif;color:#17324b;background:#f4f7fa;max-width:1100px;margin:auto;padding:3vw;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(24px,3.4vw,38px);letter-spacing:-.03em;margin:8px 0}
+small{letter-spacing:.14em;font-weight:700;color:#076b61}
+details{border:1px solid #d7e2ea;background:white;margin:12px 0;border-radius:10px}
+summary{padding:16px;cursor:pointer;font-weight:bold}
+summary span{float:right;color:#116352}
+article{padding:0 18px 12px}section{overflow-x:auto;margin:12px 0 16px;border-left:3px solid #96abbc;padding-left:12px}
+table{font-size:14px;width:100%;text-align:right;white-space:nowrap;border-collapse:collapse}
+th,td{padding:6px 8px;border-top:1px solid #e3ebf2}th{background:#f0f5f9}
+th:first-child,td:first-child{text-align:left}
+tr.best{background:#e2f7ee}tr:hover{background:#e6eeff}strong{color:#1c56a0}em{color:#9e3819;font-style:normal}
+@media(max-width:720px){summary span{display:block;float:none}}
+</style>
+<small>UNI3SIM　/　SERVEGEN V14　/　PD 分离</small>
+<h1>何时缩小 Prefill 批次？</h1>
+<p>展开每个验证窗口，按时间查看真实竞争。每行都是一条独立轨迹，此前一直选择 Wait，直至该次竞争才延后部分请求。每批最多干预一次。候选以输入 token 数显示，短输入优先。</p>
+<p>所有变化相对于本批始终放行。回报和活跃 TPS 越高越好，时间越短越好。<strong>蓝字</strong>标明实际选择，绿色底纹标明按回报选取的事后上限。<em>越界</em>表示 P99 增幅超过 1% 或活跃 TPS 降幅超过 1%。</p>
+
+<details ><summary>客户 11　高强度<span>V13 -0.0043　教师预训 +0.0543　PPO +0.0000　上限 +0.0694</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　5.34 ms</b>　D 运行 0　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>127 + 130 + 140</td><td>+0.05427</td>
+<td>-3.31%</td>
+<td>-4.48%</td>
+<td>+4.75%</td>
+<td>-5.85%</td>
+<td>+0.02%</td>
+<td><strong>教师预训</strong></td></tr>
+<tr class="best"><td>127 + 130</td><td>+0.06940</td>
+<td>-3.97%</td>
+<td>-6.10%</td>
+<td>+6.44%</td>
+<td>-7.03%</td>
+<td>+0.04%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>127</td><td>-0.00431</td>
+<td>-0.43%</td>
+<td>+1.08%</td>
+<td>-1.49%</td>
+<td>-0.76%</td>
+<td>-0.00%</td>
+<td><strong>V13</strong> <em>越界</em></td></tr>
+</table>Wait 放行全部　127 + 130 + 140 + 147</section>
+<section><b>第 2 次竞争　23.54 ms</b>　D 运行 1　排队 0　预留 4　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>124 + 131 + 135</td><td>+0.00000</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td><strong>PPO</strong></td></tr>
+<tr class=""><td>124 + 131</td><td>+0.01913</td>
+<td>+0.03%</td>
+<td>-3.58%</td>
+<td>+3.12%</td>
+<td>+0.00%</td>
+<td>+0.05%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>124</td><td>+0.00145</td>
+<td>+0.02%</td>
+<td>-0.71%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.03%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　124 + 131 + 135 + 139</section>
+<section><b>第 3 次竞争　41.24 ms</b>　D 运行 4　排队 1　预留 3　交接阻塞
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>112 + 157</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>112</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　112 + 157 + 174</section>
+</article></details>
+<details ><summary>客户 47　高强度<span>V13 +0.0619　教师预训 +0.0274　PPO +0.0274　上限 +0.0627</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　7.06 ms</b>　D 运行 0　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>187 + 191</td><td>+0.02736</td>
+<td>-1.12%</td>
+<td>-1.18%</td>
+<td>+1.11%</td>
+<td>-2.07%</td>
+<td>+0.03%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+<tr class=""><td>187</td><td>+0.06187</td>
+<td>-1.34%</td>
+<td>-4.86%</td>
+<td>+5.17%</td>
+<td>-2.48%</td>
+<td>+0.03%</td>
+<td><strong>V13</strong></td></tr>
+</table>Wait 放行全部　187 + 191 + 193</section>
+<section><b>第 2 次竞争　26.14 ms</b>　D 运行 1　排队 0　预留 3　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>169 + 172 + 179</td><td>+0.02681</td>
+<td>-1.12%</td>
+<td>-1.05%</td>
+<td>+1.11%</td>
+<td>-2.08%</td>
+<td>+0.04%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>169 + 172</td><td>+0.05393</td>
+<td>-1.12%</td>
+<td>-3.83%</td>
+<td>+5.17%</td>
+<td>-2.08%</td>
+<td>+0.04%</td>
+<td><strong></strong></td></tr>
+<tr class="best"><td>169</td><td>+0.06268</td>
+<td>-1.12%</td>
+<td>-5.37%</td>
+<td>+5.78%</td>
+<td>-2.08%</td>
+<td>+0.04%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　169 + 172 + 179 + 192</section>
+<section><b>第 3 次竞争　49.82 ms</b>　D 运行 4　排队 0　预留 4　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>168 + 171 + 181</td><td>+0.00000</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>168 + 171</td><td>+0.00000</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>168</td><td>+0.00000</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　168 + 171 + 181 + 182</section>
+</article></details>
+<details ><summary>客户 86　高强度<span>V13 -0.0131　教师预训 +0.0389　PPO +0.0389　上限 +0.0389</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　12.03 ms</b>　D 运行 0　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class="best"><td>336 + 336 + 343</td><td>+0.03890</td>
+<td>-4.47%</td>
+<td>-4.22%</td>
+<td>+3.95%</td>
+<td>-7.65%</td>
+<td>+0.06%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+<tr class=""><td>336 + 336</td><td>-0.01299</td>
+<td>-3.01%</td>
+<td>+3.92%</td>
+<td>-5.96%</td>
+<td>-5.04%</td>
+<td>-0.10%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>336</td><td>-0.01314</td>
+<td>-1.01%</td>
+<td>+3.81%</td>
+<td>-3.66%</td>
+<td>-1.63%</td>
+<td>-0.13%</td>
+<td><strong>V13</strong> <em>越界</em></td></tr>
+</table>Wait 放行全部　336 + 336 + 343 + 371</section>
+<section><b>第 2 次竞争　57.71 ms</b>　D 运行 1　排队 0　预留 4　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>336 + 342 + 370</td><td>-0.00485</td>
+<td>-0.01%</td>
+<td>+4.67%</td>
+<td>+0.00%</td>
+<td>-0.01%</td>
+<td>-0.00%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>336 + 342</td><td>-0.00485</td>
+<td>-0.01%</td>
+<td>+4.67%</td>
+<td>-0.00%</td>
+<td>-0.01%</td>
+<td>-0.00%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>336</td><td>-0.00485</td>
+<td>-0.01%</td>
+<td>+4.67%</td>
+<td>-0.00%</td>
+<td>-0.01%</td>
+<td>-0.00%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+</table>Wait 放行全部　336 + 342 + 370 + 418</section>
+<section><b>第 3 次竞争　106.04 ms</b>　D 运行 4　排队 1　预留 3　交接阻塞
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>367 + 368</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>367</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　367 + 368 + 375</section>
+</article></details>
+<details open><summary>客户 92　高强度<span>V13 +0.0352　教师预训 +0.0352　PPO +0.0352　上限 +0.0352</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　23.81 ms</b>　D 运行 0　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>730</td><td>-0.00165</td>
+<td>+1.39%</td>
+<td>-0.41%</td>
+<td>+0.62%</td>
+<td>+2.62%</td>
+<td>-0.10%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　730 + 954</section>
+<section><b>第 2 次竞争　80.22 ms</b>　D 运行 1　排队 0　预留 2　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>788 + 855 + 965</td><td>-0.01076</td>
+<td>+1.27%</td>
+<td>+1.98%</td>
+<td>-1.82%</td>
+<td>+2.47%</td>
+<td>-0.19%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>788 + 855</td><td>+0.00976</td>
+<td>-0.48%</td>
+<td>-0.58%</td>
+<td>+2.53%</td>
+<td>-0.85%</td>
+<td>-0.01%</td>
+<td><strong></strong></td></tr>
+<tr class="best"><td>788</td><td>+0.03524</td>
+<td>-2.48%</td>
+<td>-7.23%</td>
+<td>+7.30%</td>
+<td>-4.79%</td>
+<td>+0.31%</td>
+<td><strong>V13　教师预训　PPO</strong></td></tr>
+</table>Wait 放行全部　788 + 855 + 965 + 983</section>
+<section><b>第 3 次竞争　200.21 ms</b>　D 运行 2　排队 0　预留 4　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>837 + 1209 + 1312</td><td>-0.02102</td>
+<td>+0.80%</td>
+<td>+5.35%</td>
+<td>-4.71%</td>
+<td>+1.60%</td>
+<td>-0.13%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>837 + 1209</td><td>-0.00536</td>
+<td>+0.19%</td>
+<td>+1.34%</td>
+<td>-1.22%</td>
+<td>+0.40%</td>
+<td>-0.05%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>837</td><td>-0.01273</td>
+<td>+0.64%</td>
+<td>+7.16%</td>
+<td>-1.82%</td>
+<td>+1.21%</td>
+<td>-0.06%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+</table>Wait 放行全部　837 + 1209 + 1312 + 1326</section>
+</article></details>
+<details ><summary>客户 111　高强度<span>V13 +0.0309　教师预训 +0.0114　PPO +0.0114　上限 +0.0367</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　82.62 ms</b>　D 运行 1　排队 0　预留 0　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>1104</td><td>+0.01137</td>
+<td>-0.07%</td>
+<td>-3.27%</td>
+<td>+4.17%</td>
+<td>-0.14%</td>
+<td>+0.00%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+</table>Wait 放行全部　1104 + 1139</section>
+<section><b>第 2 次竞争　158.30 ms</b>　D 运行 0　排队 0　预留 2　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>883 + 1091 + 1104</td><td>+0.01824</td>
+<td>-2.19%</td>
+<td>-3.97%</td>
+<td>+4.85%</td>
+<td>-3.10%</td>
+<td>-0.25%</td>
+<td><strong></strong></td></tr>
+<tr class="best"><td>883 + 1091</td><td>+0.03670</td>
+<td>-3.69%</td>
+<td>-9.82%</td>
+<td>+10.03%</td>
+<td>-5.43%</td>
+<td>+0.06%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>883</td><td>+0.03093</td>
+<td>-1.93%</td>
+<td>-9.25%</td>
+<td>+9.44%</td>
+<td>-3.04%</td>
+<td>+0.49%</td>
+<td><strong>V13</strong></td></tr>
+</table>Wait 放行全部　883 + 1091 + 1104 + 1107</section>
+<section><b>第 3 次竞争　298.80 ms</b>　D 运行 1　排队 0　预留 4　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>1097 + 1099 + 1122</td><td>+0.02127</td>
+<td>-2.85%</td>
+<td>-5.10%</td>
+<td>+5.22%</td>
+<td>-3.98%</td>
+<td>-0.37%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>1097 + 1099</td><td>+0.01799</td>
+<td>-1.46%</td>
+<td>-5.08%</td>
+<td>+5.22%</td>
+<td>-1.94%</td>
+<td>-0.39%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>1097</td><td>+0.01349</td>
+<td>+0.44%</td>
+<td>-4.98%</td>
+<td>+5.22%</td>
+<td>+0.63%</td>
+<td>+0.01%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　1097 + 1099 + 1122 + 1123</section>
+</article></details>
+<details ><summary>客户 158　高强度<span>V13 +0.0047　教师预训 +0.0052　PPO +0.0052　上限 +0.0052</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　5.03 ms</b>　D 运行 0　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>91 + 96 + 97</td><td>-0.01841</td>
+<td>+0.38%</td>
+<td>+2.65%</td>
+<td>-2.74%</td>
+<td>+0.66%</td>
+<td>-0.02%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>91 + 96</td><td>-0.02617</td>
+<td>-0.01%</td>
+<td>+2.73%</td>
+<td>-5.33%</td>
+<td>+0.01%</td>
+<td>-0.04%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>91</td><td>+0.00471</td>
+<td>-0.01%</td>
+<td>-2.57%</td>
+<td>+0.00%</td>
+<td>-0.02%</td>
+<td>+0.00%</td>
+<td><strong>V13</strong></td></tr>
+</table>Wait 放行全部　91 + 96 + 97 + 97</section>
+<section><b>第 2 次竞争　17.91 ms</b>　D 运行 1　排队 0　预留 4　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>89 + 91 + 93</td><td>+0.00002</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>-0.01%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>89 + 91</td><td>+0.00407</td>
+<td>-0.00%</td>
+<td>-2.24%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>-0.01%</td>
+<td><strong></strong></td></tr>
+<tr class="best"><td>89</td><td>+0.00520</td>
+<td>+0.01%</td>
+<td>-2.90%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.01%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+</table>Wait 放行全部　89 + 91 + 93 + 95</section>
+<section><b>第 3 次竞争　30.36 ms</b>　D 运行 4　排队 1　预留 3　交接阻塞
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>92 + 96</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>92</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　92 + 96 + 97</section>
+</article></details>
+<details ><summary>客户 11　低强度<span>V13 -0.0137　教师预训 +0.0000　PPO +0.0000　上限 +0.0234</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　0.00 ms</b>　D 运行 0　排队 0　预留 0　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>118</td><td>+0.01127</td>
+<td>-0.72%</td>
+<td>-1.18%</td>
+<td>+1.13%</td>
+<td>-1.51%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　118 + 127</section>
+<section><b>第 2 次竞争　57.93 ms</b>　D 运行 4　排队 1　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>118 + 123 + 145</td><td>-0.03374</td>
+<td>-0.02%</td>
+<td>+6.50%</td>
+<td>-5.81%</td>
+<td>-0.00%</td>
+<td>-0.03%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>118 + 123</td><td>-0.01370</td>
+<td>-0.57%</td>
+<td>+3.38%</td>
+<td>-2.99%</td>
+<td>-1.15%</td>
+<td>-0.03%</td>
+<td><strong>V13</strong> <em>越界</em></td></tr>
+<tr class="best"><td>118</td><td>+0.02342</td>
+<td>-0.82%</td>
+<td>-3.20%</td>
+<td>+3.18%</td>
+<td>-1.72%</td>
+<td>-0.00%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　118 + 123 + 145 + 161</section>
+<section><b>第 3 次竞争　76.22 ms</b>　D 运行 4　排队 1　预留 3　交接阻塞
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>108</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+</table>Wait 放行全部　108 + 144</section>
+</article></details>
+<details ><summary>客户 47　低强度<span>V13 -0.0000　教师预训 +0.0000　PPO +0.0000　上限 +0.0000</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong>教师预训　PPO</strong>　事后最优</div>
+<section><b>第 1 次竞争　71.43 ms</b>　D 运行 4　排队 4　预留 0　交接阻塞
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>169 + 175</td><td>-0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong>V13</strong></td></tr>
+<tr class=""><td>169</td><td>-0.00000</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　169 + 175 + 211</section>
+</article></details>
+<details ><summary>客户 86　低强度<span>V13 -0.0032　教师预训 +0.0000　PPO +0.0000　上限 +0.0000</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong>　事后最优</div>
+<section><b>第 1 次竞争　59.70 ms</b>　D 运行 3　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>336</td><td>+0.00000</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+</table>Wait 放行全部　336 + 357</section>
+<section><b>第 2 次竞争　94.13 ms</b>　D 运行 4　排队 2　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>332 + 347</td><td>-0.00317</td>
+<td>-0.00%</td>
+<td>+3.90%</td>
+<td>+0.00%</td>
+<td>-0.01%</td>
+<td>-0.00%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>332</td><td>-0.00316</td>
+<td>-0.01%</td>
+<td>+3.90%</td>
+<td>+0.00%</td>
+<td>-0.01%</td>
+<td>-0.00%</td>
+<td><strong>V13</strong> <em>越界</em></td></tr>
+</table>Wait 放行全部　332 + 347 + 363</section>
+</article></details>
+<details ><summary>客户 92　低强度<span>V13 +0.0000　教师预训 +0.0151　PPO +0.0151　上限 +0.0151</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong>V13</strong></div>
+<section><b>第 1 次竞争　173.38 ms</b>　D 运行 3　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class="best"><td>730</td><td>+0.01515</td>
+<td>-2.13%</td>
+<td>-4.76%</td>
+<td>+2.75%</td>
+<td>-5.96%</td>
+<td>+0.15%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+</table>Wait 放行全部　730 + 836</section>
+<section><b>第 2 次竞争　225.74 ms</b>　D 运行 3　排队 0　预留 2　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>1003</td><td>+0.00450</td>
+<td>-2.13%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-5.88%</td>
+<td>+0.11%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　1003 + 1074</section>
+<section><b>第 3 次竞争　341.14 ms</b>　D 运行 4　排队 1　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>710</td><td>-0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　710 + 852</section>
+</article></details>
+<details ><summary>客户 111　低强度<span>V13 +0.0029　教师预训 +0.0067　PPO +0.0067　上限 +0.0117</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　35.71 ms</b>　D 运行 0　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>1103</td><td>+0.00671</td>
+<td>+0.38%</td>
+<td>-6.17%</td>
+<td>+1.80%</td>
+<td>+0.46%</td>
+<td>+0.17%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+</table>Wait 放行全部　1103 + 1134</section>
+<section><b>第 2 次竞争　111.18 ms</b>　D 运行 1　排队 0　预留 2　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class="best"><td>1075 + 1089 + 1123</td><td>+0.01165</td>
+<td>-2.83%</td>
+<td>-4.69%</td>
+<td>+1.65%</td>
+<td>-4.30%</td>
+<td>-0.58%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>1075 + 1089</td><td>+0.00430</td>
+<td>-0.18%</td>
+<td>-3.16%</td>
+<td>+0.98%</td>
+<td>-0.33%</td>
+<td>+0.01%</td>
+<td><strong></strong></td></tr>
+<tr class=""><td>1075</td><td>+0.00292</td>
+<td>-0.97%</td>
+<td>+6.74%</td>
+<td>+1.67%</td>
+<td>-1.73%</td>
+<td>+0.17%</td>
+<td><strong>V13</strong> <em>越界</em></td></tr>
+</table>Wait 放行全部　1075 + 1089 + 1123 + 1123</section>
+<section><b>第 3 次竞争　259.46 ms</b>　D 运行 0　排队 0　预留 4　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>1103</td><td>-0.00581</td>
+<td>+1.10%</td>
+<td>+8.14%</td>
+<td>+0.00%</td>
+<td>+1.71%</td>
+<td>+0.16%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+</table>Wait 放行全部　1103 + 1121</section>
+<section><b>第 4 次竞争　334.48 ms</b>　D 运行 4　排队 0　预留 2　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>1063</td><td>+0.00142</td>
+<td>-0.80%</td>
+<td>+0.14%</td>
+<td>+0.00%</td>
+<td>-1.33%</td>
+<td>+0.03%</td>
+<td><strong></strong></td></tr>
+</table>Wait 放行全部　1063 + 1123</section>
+</article></details>
+<details ><summary>客户 158　低强度<span>V13 +0.0129　教师预训 +0.0082　PPO +0.0082　上限 +0.0129</span></summary><article>
+<div>全程 Wait　Δ回报 0　<strong></strong></div>
+<section><b>第 1 次竞争　18.94 ms</b>　D 运行 2　排队 0　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>88 + 90</td><td>+0.00825</td>
+<td>-1.51%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-3.03%</td>
+<td>-0.00%</td>
+<td><strong>教师预训　PPO</strong></td></tr>
+<tr class="best"><td>88</td><td>+0.01294</td>
+<td>-1.50%</td>
+<td>-3.07%</td>
+<td>+0.00%</td>
+<td>-3.02%</td>
+<td>+0.01%</td>
+<td><strong>V13</strong></td></tr>
+</table>Wait 放行全部　88 + 90 + 94</section>
+<section><b>第 2 次竞争　36.74 ms</b>　D 运行 4　排队 1　预留 1　交接畅通
+<table><tr><th>本次放行输入</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择</th></tr>
+<tr class=""><td>88 + 94 + 95</td><td>-0.01479</td>
+<td>-0.00%</td>
+<td>+2.75%</td>
+<td>-2.74%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>88 + 94</td><td>-0.01479</td>
+<td>-0.00%</td>
+<td>+2.75%</td>
+<td>-2.74%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+<tr class=""><td>88</td><td>-0.01479</td>
+<td>-0.00%</td>
+<td>+2.75%</td>
+<td>-2.74%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td><strong></strong> <em>越界</em></td></tr>
+</table>Wait 放行全部　88 + 94 + 95 + 100</section>
+</article></details>
+</html>

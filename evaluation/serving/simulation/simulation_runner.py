@@ -505,6 +505,26 @@ def _parse_args(argv=None):
     )
     parser.add_argument("--scheduler-pipeline-depth", type=int, required=True)
     parser.add_argument(
+        "--scheduling-policy",
+        choices=("fcfs", "sjf", "srpt", "v10", "uniboost"),
+        default="fcfs",
+        help=("native waiting-queue scheduling policy; sjf/srpt/v10/uniboost "
+              "replace the FCFS queue with a predictor-, actor- or "
+              "attained-work-keyed priority queue"),
+    )
+    parser.add_argument("--audit-pd-paths", action="store_true",
+                        help="Save PD request timings independently of policy configuration")
+    parser.add_argument(
+        "--period-summary", default=None,
+        help="Aggregate latency and active output rate for drained periods (JSON with seconds, size and groups)",
+    )
+    parser.add_argument(
+        "--scheduling-policy-config",
+        default=None,
+        help=("JSON object with the policy's predictor/actor/window "
+              "settings (rate, window_sec, predictor bins, actor npz paths)"),
+    )
+    parser.add_argument(
         "--vllm-async-scheduling",
         action=argparse.BooleanOptionalAction,
         default=False,

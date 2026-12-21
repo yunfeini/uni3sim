@@ -399,6 +399,8 @@ class VLLMSchedulerConfig:
     speculative_method: str = "mtp"
     dspark_draft_model: str | None = None
     emit_glm_mtp_source_inputs: bool = False
+    scheduling_policy: str = "fcfs"
+    scheduling_policy_config: Mapping[str, object] | None = None
 
     def __post_init__(self) -> None:
         if type(self.emit_glm_mtp_source_inputs) is not bool:
@@ -730,6 +732,41 @@ class VLLMSchedulerConfig:
             raise ValueError(
                 "enabled vLLM MTP requires fixed_count, maximum_entropy, or "
                 "replay acceptance")
+        if self.scheduling_policy not in ("fcfs", "sjf", "srpt", "v10",
+                                          "uniboost"):
+            raise ValueError(
+                "scheduling_policy must be one of fcfs, sjf, srpt, v10, "
+                "uniboost")
+        if self.scheduling_policy == "fcfs":
+            if self.scheduling_policy_config is not None:
+                raise ValueError(
+                    "fcfs scheduling does not take a policy config")
+        else:
+            if self.scheduler_version != "0.11.0":
+                raise NotImplementedError(
+                    "policy scheduling requires the pinned vLLM 0.11.0 "
+                    "Scheduler")
+            if self.async_scheduling:
+                raise NotImplementedError(
+                    "policy scheduling requires synchronous scheduling")
+            if self.enable_prefix_caching:
+                raise NotImplementedError(
+                    "policy scheduling requires prefix caching off")
+            if not isinstance(self.scheduling_policy_config, Mapping):
+                raise TypeError(
+                    "policy scheduling requires a JSON object config")
+            predictor_mode = str(
+                self.scheduling_policy_config.get("predictor_mode", "")
+                or "").strip().lower()
+            has_predictor = (
+                "predictor" in self.scheduling_policy_config
+                or "predictor_json" in self.scheduling_policy_config
+                or predictor_mode in ("online", "online_causal", "causal"))
+            if (self.scheduling_policy in ("sjf", "srpt", "v10")
+                    and not has_predictor):
+                raise ValueError(
+                    f"{self.scheduling_policy} scheduling requires a size "
+                    "predictor config")
 
 
 def _validate_vllm030_host_profiles(scheduler_profile, engine_profile=None):
@@ -1042,6 +1079,20 @@ class VLLMBackend:
     def __init__(self, config: BackendConfig, control_plane: Any) -> None:
         self.config = config
         self._control_plane = control_plane
+        policy = getattr(getattr(control_plane, "scheduler_config", None),
+                         "scheduling_policy_config", None)
+        self.needs_decode_feedback = bool(
+            isinstance(policy, Mapping) and "cross_pool" in policy.get("phase_gate", {})
+            and config.is_prefill_only)
+        self.needs_decode_ages = bool(
+            self.needs_decode_feedback and policy["phase_gate"].get("release_feedback"))
+        self.needs_handoff_state = bool(
+            isinstance(policy, Mapping) and config.is_decode_only
+            and "handoff" in policy.get("phase_gate", {}).get("decode_event", {}))
+        self.joint_source = bool(self.needs_decode_feedback and "joint_event" in policy["phase_gate"])
+        self.pd_handoff_probe = (
+            tuple(policy.get("phase_gate", {}).get("hold_handoff_once", ()))
+            if isinstance(policy, Mapping) and config.is_prefill_only else ())
         self._accepted_request_ids: set[str] = set()
         self._in_process_baseline_libraries = None
         self._in_process_model_directory = None
@@ -1813,6 +1864,18 @@ class VLLMBackend:
     def plan_step(self, virtual_time_s: float):
         return self._control_plane.plan_step(virtual_time_s)
 
+    def pd_event_signal(self, signal=None):
+        return self._control_plane.pd_event_signal(signal)
+
+    def set_handoff_state(self, state):
+        self._control_plane.set_handoff_state(state)
+
+    def decode_pressure(self):
+        return self._control_plane.decode_pressure()
+
+    def set_decode_feedback(self, pressure, blocked):
+        self._control_plane.set_decode_feedback(pressure, blocked)
+
     def enable_modeled_simple_cpu_offload(self) -> None:
         if not hasattr(self._control_plane, "enable_modeled_simple_cpu_offload"):
             raise NotImplementedError("this vLLM backend has no modeled SimpleCPU connector")
@@ -1937,6 +2000,15 @@ class VLLMBackend:
                 or self.runtime_info["gpu_worker_processes_started"] != 0):
             raise NotImplementedError("native queue observation requires an isolated CPU Scheduler process")
         return self._control_plane.request_queue_snapshot()
+
+    def scheduling_policy_stats(self) -> dict:
+        """End-of-run statistics of the attached waiting-queue policy."""
+        get_stats = getattr(
+            self._control_plane, "scheduling_policy_stats", None)
+        if get_stats is None:
+            raise NotImplementedError(
+                "this vLLM backend has no scheduling policy statistics")
+        return get_stats()
 
     def close(self) -> None:
         try:
@@ -2683,11 +2755,14 @@ class _NativeVLLMControlPlane:
         self._accepted_requests.append(request)
         self._accepted_request_ids.add(request.request_id)
         self._deferred_requests.append(request)
-        self._materialize_waiting_prefix()
+        gate = getattr(getattr(self.scheduler, "controller", None), "phase_gate", None)
+        if getattr(gate, "prefill_actor", None) is None:
+            self._materialize_waiting_prefix()
 
-    def _materialize_waiting_prefix(self) -> None:
+    def _materialize_waiting_prefix(self, limit=None) -> None:
+        limit = self.config.max_requests if limit is None else limit
         while (self._deferred_requests
-               and len(self.scheduler.waiting) < self.config.max_requests):
+               and len(self.scheduler.waiting) < limit):
             self._materialize_request(self._deferred_requests.popleft())
 
     def _materialize_request(self, request: RequestSpec) -> None:
@@ -2766,6 +2841,9 @@ class _NativeVLLMControlPlane:
             native.num_computed_tokens = scheduler_prefix_hit_tokens
             computed_high_watermark = scheduler_prefix_hit_tokens
         self.scheduler.add_request(native)
+        policy_controller = getattr(self.scheduler, "controller", None)
+        if policy_controller is not None:
+            policy_controller.note_arrival(native)
         self._requests[request.request_id] = request
         self._computed_high_watermark[request.request_id] = _vllm_integer(
             computed_high_watermark, "initial computed token high-water mark")
@@ -2821,6 +2899,12 @@ class _NativeVLLMControlPlane:
                 or request.prefix_hit_tokens or request.request_id in self._accepted_request_ids
                 or request.request_id in self._pd_reserved_requests):
             raise ValueError("invalid or duplicate PD destination reservation")
+        # Bound reserved in-transit handoffs by the decode waiting capacity;
+        # otherwise deferred reservations pin the KV pool until no request can
+        # materialize or schedule.
+        if (len(self.scheduler.waiting) + len(self._deferred_requests)
+                + len(self._pd_reserved_requests) >= self.config.max_requests):
+            return None
         if (self.scheduler_config.scheduler_version == "0.30.0"
                 and self.scheduler.scheduler_reserve_full_isl):
             for head in self.scheduler.waiting:
@@ -2932,7 +3016,32 @@ class _NativeVLLMControlPlane:
                 accepted_requests,
             )
             self._mtp_request_scope_validated = True
-        self._materialize_waiting_prefix()
+        policy_controller = getattr(self.scheduler, "controller", None)
+        if policy_controller is not None:
+            policy_controller.note_virtual_time(virtual_time_s)
+        gate = getattr(policy_controller, "phase_gate", None)
+        actor = getattr(gate, "prefill_actor", None)
+        materialize_limit = self.config.max_requests
+        # Rank submitted prompts before the native waiting prefix is capped.
+        # No extra KV slots or native Request objects are reserved.
+        if actor is not None and not self.scheduler.waiting and not self.scheduler.running:
+            budget = actor.cfg["model"].get("budget")
+            if budget is not None and budget != self.config.max_batched_tokens:
+                raise ValueError("actor and native token budgets disagree")
+            if actor.cfg["model"].get("admission34"):
+                from src.serving.schedule.policy.set_actor import admission_limit
+                materialize_limit = admission_limit(
+                    actor, gate.feedback, self._deferred_requests,
+                    virtual_time_s, self.config.max_requests)
+            actor.select_prefix(gate, policy_controller, self._deferred_requests,
+                                materialize_limit)
+            if materialize_limit < self.config.max_requests:
+                gate.history[-1]["admission34"] = True
+        self._materialize_waiting_prefix(materialize_limit)
+        # A previous step may have consumed the visible prefix. Count only
+        # submitted requests left behind the newly materialized candidates.
+        if getattr(gate, "decode_ages", None) is not None:
+            gate.prefill_backlog = [r.input_tokens for r in self._deferred_requests]
         if not self.has_work():
             return None
 
@@ -3950,8 +4059,28 @@ class _NativeVLLMControlPlane:
         update_started_ns = (
             time.perf_counter_ns()
             if self._service_measurement_samples is not None else None)
+        policy_controller = getattr(self.scheduler, "controller", None)
+        policy_output_before = None
+        if policy_controller is not None:
+            policy_output_before = {
+                request_id: len(
+                    self.scheduler.requests[request_id].output_token_ids)
+                for request_id in native_output.num_scheduled_tokens
+                if request_id in self.scheduler.requests
+            }
         native_results = self.scheduler.update_from_output(
             native_output, runner_output)
+        if policy_controller is not None and policy_output_before is not None:
+            for request_id in tuple(self.scheduler.finished_req_ids):
+                emitted_before = policy_output_before.get(request_id)
+                if emitted_before is None:
+                    continue
+                policy_controller.note_completion(
+                    request_id,
+                    float(emitted_before
+                          + int(step.generated_tokens.get(request_id, 0))),
+                    now=virtual_time_s,
+                )
         if self._modeled_simple_cpu_offload_enabled:
             store_events = tuple(event for event in step.kv_cache_events
                                  if event.action is KVCacheAction.STORE)
@@ -4159,6 +4288,32 @@ class _NativeVLLMControlPlane:
             return result or pending_push
         return result
 
+    def decode_pressure(self):
+        """Read only current native queue counts, including unmaterialized work."""
+        if not self.config.is_decode_only:
+            raise ValueError("pressure requires a decode pool")
+        k = self.config.max_requests
+        return (len(self.scheduler.running) / k,
+                (len(self.scheduler.waiting) + len(self._deferred_requests)) / k,
+                len(self._pd_reserved_requests) / k)
+
+    def set_handoff_state(self, state):
+        self.scheduler.controller.phase_gate.decode_event.feedback = state
+
+    def pd_event_signal(self, signal=None):
+        joint = self.scheduler.controller.phase_gate.joint
+        if signal is not None:
+            return joint.receive(signal)
+        pending, joint.pending = joint.pending, None
+        return pending
+
+    def set_decode_feedback(self, pressure, blocked):
+        gate = self.scheduler.controller.phase_gate
+        if isinstance(pressure, dict):
+            gate.decode_ages = pressure["ages"]
+            pressure = pressure["counts"]
+        gate.set_feedback(pressure, blocked)
+
     def request_queue_snapshot(self) -> dict:
         """Snapshot actual Scheduler containers without scheduling or feedback.
 
@@ -4177,6 +4332,13 @@ class _NativeVLLMControlPlane:
             "D_reserved_request_ids": tuple(sorted(self._pd_reserved_requests)),
         }
         return _validated_request_queue_snapshot(result)
+
+    def scheduling_policy_stats(self) -> dict:
+        """End-of-run statistics of the attached waiting-queue policy."""
+        controller = getattr(self.scheduler, "controller", None)
+        if controller is None:
+            return {"policy": "fcfs"}
+        return controller.stats()
 
     def close(self) -> None:
         if self.has_work():
@@ -5354,6 +5516,18 @@ def _construct_native_scheduler(
         kv_cache_config,
         StructuredOutputManager(vllm_config),
     )
+    if scheduler_config.scheduling_policy != "fcfs":
+        from src.serving.schedule.policy import attach_scheduling_policy
+        policy_config = dict(scheduler_config.scheduling_policy_config)
+        if "phase_gate" in policy_config:
+            policy_config["pool_role"] = ("prefill" if config.is_prefill_only else
+                                          "decode" if config.is_decode_only else "colocated")
+        attach_scheduling_policy(
+            scheduler,
+            scheduler_config.scheduling_policy,
+            policy_config,
+            k=float(config.max_requests),
+        )
     return scheduler, vllm_config, dsv4_capacity_context
 
 
@@ -5394,6 +5568,11 @@ def _validate_effective_scheduler_config(
     if scheduler.policy != "fcfs":
         raise RuntimeError(
             f"vLLM scheduler policy must be 'fcfs', got {scheduler.policy!r}")
+    requested_policy = getattr(requested, "scheduling_policy", "fcfs")
+    if requested_policy not in ("fcfs", "sjf", "srpt", "v10", "uniboost"):
+        raise RuntimeError(
+            f"requested scheduling policy is unsupported: "
+            f"{requested_policy!r}")
     if (scheduler.max_num_partial_prefills != 1
             or scheduler.max_long_partial_prefills != 1
             or scheduler.long_prefill_token_threshold != 0):

@@ -1,0 +1,1012 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ServeGen V13 · Prefill 准入实验</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1160px;background:#f4f7f9;color:#142b39;
+font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(24px,3.4vw,38px);letter-spacing:-.03em;margin:10px 0}
+small{letter-spacing:.12em;font-weight:700;color:#11695d}
+p{margin:8px 0 15px}summary{cursor:pointer;padding:16px 18px;font-weight:650}
+summary span{float:right;color:#126552}details{border:1px solid #dae3e7;
+margin:10px 0;border-radius:10px;background:white}section{overflow:auto;padding:0 18px 15px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{padding:8px 10px;text-align:right;border-top:1px solid #e4ebee}
+th:first-child,td:first-child{text-align:left}th{color:#485b6a;background:#f4f7f9}
+tr.win{background:#e4f5ee}tr.chosen{box-shadow:inset 4px 0 #2457c5}
+tr:hover{background:#ecf1fe}b{color:#1752a3}em{color:#9a3412;font-style:normal}
+@media(max-width:660px){summary span{float:none;display:block}}
+</style>
+<small>UNI3SIM　/　SERVEGEN V13　/　PD 分离</small>
+<h1>哪些请求值得推迟一个 Prefill 批次？</h1>
+<p>展开客户与负载，查看同一决策时刻的原生仿真分支。每批 12 条请求，P 短输入优先，D 按到达顺序。
+以全部放行为基准，时间和活跃期输出吞吐均为相对变化。回报与吞吐越高越好，延迟越低越好。</p>
+<p>浅绿色标记事后最优，<b>蓝色标记 Full（任意子集）和 Width（只选人数）的选择</b>。<em>越界</em>表示 P99 增加超过 1% 或吞吐下降超过 1%。
+候选按到达顺序编号，D 池状态依次为运行、等待、预留的数量和交接是否阻塞。</p>
+
+<details open><summary>客户 11　高强度<span>上限 +0.06940　Full -0.00432　Width -0.00431</span></summary><section>
+<p>候选输入量与已等待时间　A · 140 token / 3.44 ms　B · 147 token / 3.44 ms　C · 130 token / 3.44 ms　D · 127 token / 1.68 ms<br>D 池　0 / 0 / 1 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>A + B</td><td>+0.06940</td>
+<td>-3.97%</td>
+<td>-6.10%</td>
+<td>+6.44%</td>
+<td>-7.03%</td>
+<td>+0.04%</td>
+<td>最优 </td></tr>
+<tr class=""><td>B</td><td>+0.05427</td>
+<td>-3.31%</td>
+<td>-4.48%</td>
+<td>+4.75%</td>
+<td>-5.85%</td>
+<td>+0.02%</td>
+<td></td></tr>
+<tr class=""><td>A + D</td><td>+0.04773</td>
+<td>-2.41%</td>
+<td>-4.84%</td>
+<td>+4.75%</td>
+<td>-4.28%</td>
+<td>+0.05%</td>
+<td></td></tr>
+<tr class=""><td>B + C</td><td>+0.04654</td>
+<td>-1.07%</td>
+<td>-6.45%</td>
+<td>+6.44%</td>
+<td>-1.92%</td>
+<td>+0.04%</td>
+<td></td></tr>
+<tr class=""><td>B + D</td><td>+0.04653</td>
+<td>-1.06%</td>
+<td>-6.45%</td>
+<td>+6.44%</td>
+<td>-1.92%</td>
+<td>+0.04%</td>
+<td></td></tr>
+<tr class=""><td>A + C</td><td>+0.04578</td>
+<td>-1.07%</td>
+<td>-6.10%</td>
+<td>+6.44%</td>
+<td>-1.92%</td>
+<td>+0.04%</td>
+<td></td></tr>
+<tr class=""><td>C + D</td><td>+0.04405</td>
+<td>-1.96%</td>
+<td>-4.84%</td>
+<td>+4.75%</td>
+<td>-3.48%</td>
+<td>+0.05%</td>
+<td></td></tr>
+<tr class=""><td>A</td><td>+0.02749</td>
+<td>-2.20%</td>
+<td>-1.79%</td>
+<td>+1.54%</td>
+<td>-3.89%</td>
+<td>+0.03%</td>
+<td></td></tr>
+<tr class=""><td>C</td><td>+0.02384</td>
+<td>-1.75%</td>
+<td>-1.79%</td>
+<td>+1.54%</td>
+<td>-3.10%</td>
+<td>+0.02%</td>
+<td></td></tr>
+<tr class=""><td>D</td><td>+0.02383</td>
+<td>-1.75%</td>
+<td>-1.79%</td>
+<td>+1.54%</td>
+<td>-3.10%</td>
+<td>+0.02%</td>
+<td></td></tr>
+<tr class=""><td>A + C + D</td><td>+0.01338</td>
+<td>-0.42%</td>
+<td>-1.97%</td>
+<td>+1.54%</td>
+<td>-0.75%</td>
+<td>+0.03%</td>
+<td></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>B + C + D</td><td>-0.00394</td>
+<td>-0.43%</td>
+<td>+0.90%</td>
+<td>-1.49%</td>
+<td>-0.76%</td>
+<td>+0.00%</td>
+<td><em>越界</em></td></tr>
+<tr class="chosen"><td>A + B + C</td><td>-0.00431</td>
+<td>-0.43%</td>
+<td>+1.08%</td>
+<td>-1.49%</td>
+<td>-0.76%</td>
+<td>-0.00%</td>
+<td><b>Width</b> <em>越界</em></td></tr>
+<tr class="chosen"><td>A + B + D</td><td>-0.00432</td>
+<td>-0.43%</td>
+<td>+1.08%</td>
+<td>-1.49%</td>
+<td>-0.76%</td>
+<td>-0.00%</td>
+<td><b>Full</b> <em>越界</em></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 47　高强度<span>上限 +0.07072　Full +0.06187　Width +0.06187</span></summary><section>
+<p>候选输入量与已等待时间　A · 187 token / 5.42 ms　B · 191 token / 0.92 ms　C · 193 token / 0.65 ms<br>D 池　0 / 0 / 1 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>A + B</td><td>+0.07072</td>
+<td>-1.34%</td>
+<td>-5.87%</td>
+<td>+6.40%</td>
+<td>-2.48%</td>
+<td>+0.03%</td>
+<td>最优 </td></tr>
+<tr class=""><td>A + C</td><td>+0.06191</td>
+<td>-1.35%</td>
+<td>-4.86%</td>
+<td>+5.17%</td>
+<td>-2.48%</td>
+<td>+0.02%</td>
+<td></td></tr>
+<tr class="chosen"><td>B + C</td><td>+0.06187</td>
+<td>-1.34%</td>
+<td>-4.86%</td>
+<td>+5.17%</td>
+<td>-2.48%</td>
+<td>+0.03%</td>
+<td><b>Full</b> <b>Width</b> </td></tr>
+<tr class=""><td>C</td><td>+0.02736</td>
+<td>-1.12%</td>
+<td>-1.18%</td>
+<td>+1.11%</td>
+<td>-2.07%</td>
+<td>+0.03%</td>
+<td></td></tr>
+<tr class=""><td>A</td><td>+0.02702</td>
+<td>-1.12%</td>
+<td>-1.11%</td>
+<td>+1.11%</td>
+<td>-2.07%</td>
+<td>+0.04%</td>
+<td></td></tr>
+<tr class=""><td>B</td><td>+0.02685</td>
+<td>-1.13%</td>
+<td>-1.05%</td>
+<td>+1.11%</td>
+<td>-2.07%</td>
+<td>+0.03%</td>
+<td></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 86　高强度<span>上限 +0.03890　Full -0.01314　Width -0.01314</span></summary><section>
+<p>候选输入量与已等待时间　A · 371 token / 10.77 ms　B · 343 token / 8.56 ms　C · 336 token / 1.29 ms　D · 336 token / 0.87 ms<br>D 池　0 / 0 / 1 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>A</td><td>+0.03890</td>
+<td>-4.47%</td>
+<td>-4.22%</td>
+<td>+3.95%</td>
+<td>-7.65%</td>
+<td>+0.06%</td>
+<td>最优 </td></tr>
+<tr class=""><td>B</td><td>+0.03888</td>
+<td>-4.47%</td>
+<td>-4.22%</td>
+<td>+3.95%</td>
+<td>-7.64%</td>
+<td>+0.06%</td>
+<td></td></tr>
+<tr class=""><td>D</td><td>+0.03887</td>
+<td>-4.47%</td>
+<td>-4.22%</td>
+<td>+3.95%</td>
+<td>-7.64%</td>
+<td>+0.06%</td>
+<td></td></tr>
+<tr class=""><td>C</td><td>+0.03887</td>
+<td>-4.47%</td>
+<td>-4.22%</td>
+<td>+3.95%</td>
+<td>-7.64%</td>
+<td>+0.06%</td>
+<td></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>A + B</td><td>-0.01299</td>
+<td>-3.01%</td>
+<td>+3.92%</td>
+<td>-5.96%</td>
+<td>-5.04%</td>
+<td>-0.10%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A + C</td><td>-0.01299</td>
+<td>-3.00%</td>
+<td>+3.92%</td>
+<td>-5.96%</td>
+<td>-5.04%</td>
+<td>-0.10%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A + D</td><td>-0.01299</td>
+<td>-3.00%</td>
+<td>+3.92%</td>
+<td>-5.96%</td>
+<td>-5.04%</td>
+<td>-0.10%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A + B + C</td><td>-0.01314</td>
+<td>-1.01%</td>
+<td>+3.81%</td>
+<td>-3.66%</td>
+<td>-1.63%</td>
+<td>-0.13%</td>
+<td><em>越界</em></td></tr>
+<tr class="chosen"><td>A + B + D</td><td>-0.01314</td>
+<td>-1.01%</td>
+<td>+3.81%</td>
+<td>-3.66%</td>
+<td>-1.63%</td>
+<td>-0.13%</td>
+<td><b>Width</b> <em>越界</em></td></tr>
+<tr class="chosen"><td>A + C + D</td><td>-0.01314</td>
+<td>-1.01%</td>
+<td>+3.81%</td>
+<td>-3.66%</td>
+<td>-1.63%</td>
+<td>-0.13%</td>
+<td><b>Full</b> <em>越界</em></td></tr>
+<tr class=""><td>B + C + D</td><td>-0.01315</td>
+<td>-1.01%</td>
+<td>+3.81%</td>
+<td>-3.66%</td>
+<td>-1.63%</td>
+<td>-0.13%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>B + C</td><td>-0.01525</td>
+<td>-2.50%</td>
+<td>+3.95%</td>
+<td>-5.96%</td>
+<td>-4.18%</td>
+<td>-0.09%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>B + D</td><td>-0.01525</td>
+<td>-2.50%</td>
+<td>+3.95%</td>
+<td>-5.96%</td>
+<td>-4.18%</td>
+<td>-0.09%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>C + D</td><td>-0.01525</td>
+<td>-2.50%</td>
+<td>+3.95%</td>
+<td>-5.96%</td>
+<td>-4.18%</td>
+<td>-0.10%</td>
+<td><em>越界</em></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 92　高强度<span>上限 +0.03524　Full +0.03244　Width +0.03524</span></summary><section>
+<p>候选输入量与已等待时间　A · 855 token / 45.48 ms　B · 965 token / 43.82 ms　C · 788 token / 11.92 ms　D · 983 token / 7.32 ms<br>D 池　1 / 0 / 2 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win chosen"><td>A + B + D</td><td>+0.03524</td>
+<td>-2.48%</td>
+<td>-7.23%</td>
+<td>+7.30%</td>
+<td>-4.79%</td>
+<td>+0.31%</td>
+<td><b>Width</b> 最优 </td></tr>
+<tr class="chosen"><td>B + C + D</td><td>+0.03244</td>
+<td>-2.37%</td>
+<td>-6.86%</td>
+<td>+6.59%</td>
+<td>-4.57%</td>
+<td>+0.29%</td>
+<td><b>Full</b> </td></tr>
+<tr class=""><td>A + C + D</td><td>+0.02023</td>
+<td>-1.84%</td>
+<td>-4.01%</td>
+<td>+3.85%</td>
+<td>-3.44%</td>
+<td>+0.14%</td>
+<td></td></tr>
+<tr class=""><td>A + B + C</td><td>+0.02022</td>
+<td>-1.83%</td>
+<td>-4.01%</td>
+<td>+3.85%</td>
+<td>-3.43%</td>
+<td>+0.14%</td>
+<td></td></tr>
+<tr class=""><td>A + D</td><td>+0.01353</td>
+<td>-0.53%</td>
+<td>-2.70%</td>
+<td>+3.19%</td>
+<td>-1.02%</td>
+<td>+0.08%</td>
+<td></td></tr>
+<tr class=""><td>A + B</td><td>+0.01039</td>
+<td>-0.25%</td>
+<td>-2.34%</td>
+<td>+2.54%</td>
+<td>-0.47%</td>
+<td>+0.06%</td>
+<td></td></tr>
+<tr class=""><td>B + D</td><td>+0.00976</td>
+<td>-0.48%</td>
+<td>-0.58%</td>
+<td>+2.53%</td>
+<td>-0.85%</td>
+<td>-0.01%</td>
+<td></td></tr>
+<tr class=""><td>C + D</td><td>+0.00762</td>
+<td>-0.14%</td>
+<td>-1.75%</td>
+<td>+1.89%</td>
+<td>-0.26%</td>
+<td>+0.05%</td>
+<td></td></tr>
+<tr class=""><td>B + C</td><td>+0.00761</td>
+<td>-0.13%</td>
+<td>-1.75%</td>
+<td>+1.89%</td>
+<td>-0.26%</td>
+<td>+0.05%</td>
+<td></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>A + C</td><td>-0.00386</td>
+<td>+0.45%</td>
+<td>+0.92%</td>
+<td>-0.61%</td>
+<td>+0.89%</td>
+<td>-0.03%</td>
+<td></td></tr>
+<tr class=""><td>D</td><td>-0.01076</td>
+<td>+1.27%</td>
+<td>+1.98%</td>
+<td>-1.82%</td>
+<td>+2.47%</td>
+<td>-0.19%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>B</td><td>-0.01104</td>
+<td>+1.37%</td>
+<td>+1.98%</td>
+<td>-1.82%</td>
+<td>+2.66%</td>
+<td>-0.20%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A</td><td>-0.01123</td>
+<td>+1.50%</td>
+<td>+1.72%</td>
+<td>-1.82%</td>
+<td>+2.87%</td>
+<td>-0.13%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>C</td><td>-0.01410</td>
+<td>+1.71%</td>
+<td>+2.31%</td>
+<td>-2.41%</td>
+<td>+3.26%</td>
+<td>-0.14%</td>
+<td><em>越界</em></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 111　高强度<span>上限 +0.03675　Full +0.03093　Width +0.03093</span></summary><section>
+<p>候选输入量与已等待时间　A · 1104 token / 75.37 ms　B · 1091 token / 75.37 ms　C · 883 token / 75.37 ms　D · 1107 token / 75.37 ms<br>D 池　0 / 0 / 2 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>B + C</td><td>+0.03675</td>
+<td>-3.50%</td>
+<td>-10.00%</td>
+<td>+10.20%</td>
+<td>-5.09%</td>
+<td>-0.09%</td>
+<td>最优 </td></tr>
+<tr class=""><td>A + B</td><td>+0.03674</td>
+<td>-3.69%</td>
+<td>-9.83%</td>
+<td>+10.04%</td>
+<td>-5.43%</td>
+<td>+0.06%</td>
+<td></td></tr>
+<tr class=""><td>B + D</td><td>+0.03673</td>
+<td>-3.69%</td>
+<td>-9.83%</td>
+<td>+10.03%</td>
+<td>-5.43%</td>
+<td>+0.06%</td>
+<td></td></tr>
+<tr class=""><td>A + C</td><td>+0.03673</td>
+<td>-3.50%</td>
+<td>-10.00%</td>
+<td>+10.19%</td>
+<td>-5.09%</td>
+<td>-0.08%</td>
+<td></td></tr>
+<tr class=""><td>C + D</td><td>+0.03673</td>
+<td>-3.50%</td>
+<td>-10.00%</td>
+<td>+10.19%</td>
+<td>-5.09%</td>
+<td>-0.08%</td>
+<td></td></tr>
+<tr class=""><td>A + D</td><td>+0.03670</td>
+<td>-3.69%</td>
+<td>-9.82%</td>
+<td>+10.03%</td>
+<td>-5.43%</td>
+<td>+0.06%</td>
+<td></td></tr>
+<tr class="chosen"><td>A + B + D</td><td>+0.03093</td>
+<td>-1.93%</td>
+<td>-9.25%</td>
+<td>+9.44%</td>
+<td>-3.04%</td>
+<td>+0.49%</td>
+<td><b>Full</b> <b>Width</b> </td></tr>
+<tr class=""><td>A + C + D</td><td>+0.03081</td>
+<td>-1.88%</td>
+<td>-9.25%</td>
+<td>+9.44%</td>
+<td>-2.94%</td>
+<td>+0.41%</td>
+<td></td></tr>
+<tr class=""><td>A + B + C</td><td>+0.03056</td>
+<td>-1.77%</td>
+<td>-9.25%</td>
+<td>+9.44%</td>
+<td>-2.77%</td>
+<td>+0.40%</td>
+<td></td></tr>
+<tr class=""><td>B + C + D</td><td>+0.03056</td>
+<td>-1.77%</td>
+<td>-9.25%</td>
+<td>+9.44%</td>
+<td>-2.77%</td>
+<td>+0.40%</td>
+<td></td></tr>
+<tr class=""><td>A</td><td>+0.01825</td>
+<td>-2.19%</td>
+<td>-3.97%</td>
+<td>+4.85%</td>
+<td>-3.10%</td>
+<td>-0.25%</td>
+<td></td></tr>
+<tr class=""><td>D</td><td>+0.01824</td>
+<td>-2.19%</td>
+<td>-3.97%</td>
+<td>+4.85%</td>
+<td>-3.10%</td>
+<td>-0.25%</td>
+<td></td></tr>
+<tr class=""><td>B</td><td>+0.01802</td>
+<td>-2.09%</td>
+<td>-3.97%</td>
+<td>+4.85%</td>
+<td>-2.94%</td>
+<td>-0.26%</td>
+<td></td></tr>
+<tr class=""><td>C</td><td>+0.01772</td>
+<td>-1.75%</td>
+<td>-4.27%</td>
+<td>+5.00%</td>
+<td>-2.42%</td>
+<td>-0.34%</td>
+<td></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 158　高强度<span>上限 +0.01633　Full +0.00471　Width +0.00471</span></summary><section>
+<p>候选输入量与已等待时间　A · 91 token / 3.72 ms　B · 96 token / 3.62 ms　C · 97 token / 2.49 ms　D · 97 token / 2.36 ms<br>D 池　0 / 0 / 1 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>A + C</td><td>+0.01633</td>
+<td>+0.01%</td>
+<td>-2.65%</td>
+<td>+2.89%</td>
+<td>+0.01%</td>
+<td>+0.00%</td>
+<td>最优 </td></tr>
+<tr class=""><td>A + D</td><td>+0.01633</td>
+<td>+0.01%</td>
+<td>-2.65%</td>
+<td>+2.89%</td>
+<td>+0.01%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>A + B</td><td>+0.01362</td>
+<td>+0.39%</td>
+<td>-2.65%</td>
+<td>+2.89%</td>
+<td>+0.67%</td>
+<td>-0.01%</td>
+<td></td></tr>
+<tr class="chosen"><td>B + C + D</td><td>+0.00471</td>
+<td>-0.01%</td>
+<td>-2.57%</td>
+<td>+0.00%</td>
+<td>-0.02%</td>
+<td>+0.00%</td>
+<td><b>Full</b> <b>Width</b> </td></tr>
+<tr class=""><td>A + C + D</td><td>+0.00471</td>
+<td>-0.01%</td>
+<td>-2.57%</td>
+<td>+0.00%</td>
+<td>-0.02%</td>
+<td>+0.01%</td>
+<td></td></tr>
+<tr class=""><td>A + B + C</td><td>+0.00200</td>
+<td>+0.38%</td>
+<td>-2.57%</td>
+<td>-0.00%</td>
+<td>+0.64%</td>
+<td>-0.00%</td>
+<td></td></tr>
+<tr class=""><td>A + B + D</td><td>+0.00200</td>
+<td>+0.38%</td>
+<td>-2.57%</td>
+<td>-0.00%</td>
+<td>+0.64%</td>
+<td>-0.00%</td>
+<td></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>B + C</td><td>-0.01162</td>
+<td>-0.01%</td>
+<td>+0.41%</td>
+<td>-2.74%</td>
+<td>+0.01%</td>
+<td>-0.04%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>B + D</td><td>-0.01162</td>
+<td>-0.01%</td>
+<td>+0.41%</td>
+<td>-2.74%</td>
+<td>+0.01%</td>
+<td>-0.04%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>B</td><td>-0.01767</td>
+<td>+0.77%</td>
+<td>+0.74%</td>
+<td>-2.74%</td>
+<td>+1.32%</td>
+<td>-0.02%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>D</td><td>-0.01841</td>
+<td>+0.38%</td>
+<td>+2.65%</td>
+<td>-2.74%</td>
+<td>+0.66%</td>
+<td>-0.02%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>C</td><td>-0.01841</td>
+<td>+0.38%</td>
+<td>+2.65%</td>
+<td>-2.74%</td>
+<td>+0.66%</td>
+<td>-0.02%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A</td><td>-0.02309</td>
+<td>+1.55%</td>
+<td>+0.74%</td>
+<td>-2.74%</td>
+<td>+2.63%</td>
+<td>-0.04%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>C + D</td><td>-0.02617</td>
+<td>-0.01%</td>
+<td>+2.73%</td>
+<td>-5.33%</td>
+<td>+0.01%</td>
+<td>-0.04%</td>
+<td><em>越界</em></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 11　低强度<span>上限 +0.02342　Full -0.01370　Width -0.01370</span></summary><section>
+<p>候选输入量与已等待时间　A · 123 token / 5.35 ms　B · 118 token / 5.21 ms　C · 145 token / 5.20 ms　D · 161 token / 3.81 ms<br>D 池　4 / 1 / 1 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>A + C + D</td><td>+0.02342</td>
+<td>-0.82%</td>
+<td>-3.20%</td>
+<td>+3.18%</td>
+<td>-1.72%</td>
+<td>-0.00%</td>
+<td>最优 </td></tr>
+<tr class=""><td>B + C + D</td><td>+0.02121</td>
+<td>-0.55%</td>
+<td>-2.99%</td>
+<td>+3.18%</td>
+<td>-1.15%</td>
+<td>-0.01%</td>
+<td></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>A + B</td><td>-0.00895</td>
+<td>+1.36%</td>
+<td>-0.14%</td>
+<td>+0.00%</td>
+<td>+2.87%</td>
+<td>-0.01%</td>
+<td></td></tr>
+<tr class=""><td>C</td><td>-0.00923</td>
+<td>-0.00%</td>
+<td>+1.91%</td>
+<td>-1.52%</td>
+<td>+0.00%</td>
+<td>-0.01%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>B + C</td><td>-0.00923</td>
+<td>-0.00%</td>
+<td>+1.91%</td>
+<td>-1.52%</td>
+<td>+0.00%</td>
+<td>-0.01%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A + B + C</td><td>-0.01084</td>
+<td>+1.35%</td>
+<td>+0.91%</td>
+<td>-0.00%</td>
+<td>+2.87%</td>
+<td>-0.03%</td>
+<td></td></tr>
+<tr class="chosen"><td>C + D</td><td>-0.01370</td>
+<td>-0.57%</td>
+<td>+3.38%</td>
+<td>-2.99%</td>
+<td>-1.15%</td>
+<td>-0.03%</td>
+<td><b>Full</b> <b>Width</b> <em>越界</em></td></tr>
+<tr class=""><td>A + C</td><td>-0.01752</td>
+<td>-0.01%</td>
+<td>+3.40%</td>
+<td>-2.99%</td>
+<td>-0.00%</td>
+<td>-0.01%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A</td><td>-0.01786</td>
+<td>+0.28%</td>
+<td>+2.56%</td>
+<td>-2.99%</td>
+<td>+0.57%</td>
+<td>+0.01%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>B</td><td>-0.01970</td>
+<td>+0.55%</td>
+<td>+2.56%</td>
+<td>-2.99%</td>
+<td>+1.15%</td>
+<td>+0.01%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A + B + D</td><td>-0.02430</td>
+<td>+0.79%</td>
+<td>+4.15%</td>
+<td>-2.99%</td>
+<td>+1.71%</td>
+<td>-0.05%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>D</td><td>-0.03374</td>
+<td>-0.02%</td>
+<td>+6.50%</td>
+<td>-5.81%</td>
+<td>-0.00%</td>
+<td>-0.03%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>B + D</td><td>-0.03374</td>
+<td>-0.02%</td>
+<td>+6.50%</td>
+<td>-5.81%</td>
+<td>-0.00%</td>
+<td>-0.03%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A + D</td><td>-0.04156</td>
+<td>-0.03%</td>
+<td>+7.99%</td>
+<td>-7.16%</td>
+<td>-0.01%</td>
+<td>-0.03%</td>
+<td><em>越界</em></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 47　低强度<span>上限 +0.00424　Full -0.00000　Width -0.00000</span></summary><section>
+<p>候选输入量与已等待时间　A · 169 token / 11.11 ms　B · 175 token / 9.74 ms　C · 211 token / 8.10 ms<br>D 池　4 / 4 / 0 / 是</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>A + B</td><td>+0.00424</td>
+<td>+0.04%</td>
+<td>-0.77%</td>
+<td>+0.00%</td>
+<td>+0.01%</td>
+<td>+0.06%</td>
+<td>最优 </td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class="chosen"><td>B + C</td><td>-0.00000</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><b>Full</b> </td></tr>
+<tr class=""><td>B</td><td>-0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class="chosen"><td>C</td><td>-0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><b>Width</b> </td></tr>
+<tr class=""><td>A</td><td>-0.00011</td>
+<td>+0.01%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.02%</td>
+<td></td></tr>
+<tr class=""><td>A + C</td><td>-0.00011</td>
+<td>+0.01%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.02%</td>
+<td></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 86　低强度<span>上限 +0.00000　Full -0.00316　Width -0.00316</span></summary><section>
+<p>候选输入量与已等待时间　A · 363 token / 8.76 ms　B · 347 token / 3.62 ms　C · 332 token / 2.39 ms<br>D 池　4 / 2 / 1 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>最优 </td></tr>
+<tr class=""><td>B + C</td><td>-0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>C</td><td>-0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>B</td><td>-0.00004</td>
+<td>-0.00%</td>
+<td>+0.06%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td>-0.00%</td>
+<td></td></tr>
+<tr class="chosen"><td>A + B</td><td>-0.00316</td>
+<td>-0.01%</td>
+<td>+3.90%</td>
+<td>-0.00%</td>
+<td>-0.01%</td>
+<td>-0.00%</td>
+<td><b>Full</b> <b>Width</b> <em>越界</em></td></tr>
+<tr class=""><td>A</td><td>-0.00317</td>
+<td>-0.00%</td>
+<td>+3.90%</td>
+<td>+0.00%</td>
+<td>-0.01%</td>
+<td>-0.00%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A + C</td><td>-0.00317</td>
+<td>-0.00%</td>
+<td>+3.90%</td>
+<td>+0.00%</td>
+<td>-0.01%</td>
+<td>-0.00%</td>
+<td><em>越界</em></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 92　低强度<span>上限 +0.00000　Full +0.00000　Width +0.00000</span></summary><section>
+<p>本批没有出现三个以上候选，沿用基线。</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win chosen"><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td><b>Full</b> <b>Width</b> 最优 </td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 111　低强度<span>上限 +0.01203　Full +0.00297　Width +0.00292</span></summary><section>
+<p>候选输入量与已等待时间　A · 1123 token / 51.64 ms　B · 1089 token / 50.54 ms　C · 1123 token / 50.54 ms　D · 1075 token / 40.08 ms<br>D 池　1 / 0 / 2 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="win "><td>D</td><td>+0.01203</td>
+<td>-2.40%</td>
+<td>-7.22%</td>
+<td>+1.65%</td>
+<td>-3.60%</td>
+<td>-0.58%</td>
+<td>最优 </td></tr>
+<tr class=""><td>B</td><td>+0.01171</td>
+<td>-2.40%</td>
+<td>-6.52%</td>
+<td>+1.65%</td>
+<td>-3.61%</td>
+<td>-0.57%</td>
+<td></td></tr>
+<tr class=""><td>C</td><td>+0.01165</td>
+<td>-2.83%</td>
+<td>-4.69%</td>
+<td>+1.65%</td>
+<td>-4.30%</td>
+<td>-0.58%</td>
+<td></td></tr>
+<tr class=""><td>A</td><td>+0.01111</td>
+<td>-2.84%</td>
+<td>-3.46%</td>
+<td>+1.65%</td>
+<td>-4.32%</td>
+<td>-0.59%</td>
+<td></td></tr>
+<tr class=""><td>B + D</td><td>+0.00573</td>
+<td>-0.13%</td>
+<td>-5.98%</td>
+<td>+1.07%</td>
+<td>-0.17%</td>
+<td>-0.09%</td>
+<td></td></tr>
+<tr class=""><td>C + D</td><td>+0.00472</td>
+<td>-0.11%</td>
+<td>-4.01%</td>
+<td>+1.04%</td>
+<td>-0.15%</td>
+<td>-0.08%</td>
+<td></td></tr>
+<tr class=""><td>B + C</td><td>+0.00460</td>
+<td>-0.11%</td>
+<td>-3.85%</td>
+<td>+1.03%</td>
+<td>-0.14%</td>
+<td>-0.08%</td>
+<td></td></tr>
+<tr class=""><td>A + C</td><td>+0.00430</td>
+<td>-0.18%</td>
+<td>-3.16%</td>
+<td>+0.98%</td>
+<td>-0.33%</td>
+<td>+0.01%</td>
+<td></td></tr>
+<tr class=""><td>A + D</td><td>+0.00406</td>
+<td>-0.10%</td>
+<td>-2.75%</td>
+<td>+1.02%</td>
+<td>-0.15%</td>
+<td>-0.06%</td>
+<td></td></tr>
+<tr class=""><td>A + B</td><td>+0.00395</td>
+<td>-0.09%</td>
+<td>-2.59%</td>
+<td>+1.02%</td>
+<td>-0.13%</td>
+<td>-0.06%</td>
+<td></td></tr>
+<tr class=""><td>B + C + D</td><td>+0.00369</td>
+<td>-1.29%</td>
+<td>+6.69%</td>
+<td>+1.72%</td>
+<td>-2.23%</td>
+<td>+0.14%</td>
+<td><em>越界</em></td></tr>
+<tr class=""><td>A + B + D</td><td>+0.00353</td>
+<td>-1.27%</td>
+<td>+6.87%</td>
+<td>+1.70%</td>
+<td>-2.23%</td>
+<td>+0.17%</td>
+<td><em>越界</em></td></tr>
+<tr class="chosen"><td>A + C + D</td><td>+0.00297</td>
+<td>-0.98%</td>
+<td>+6.73%</td>
+<td>+1.67%</td>
+<td>-1.74%</td>
+<td>+0.17%</td>
+<td><b>Full</b> <em>越界</em></td></tr>
+<tr class="chosen"><td>A + B + C</td><td>+0.00292</td>
+<td>-0.97%</td>
+<td>+6.74%</td>
+<td>+1.67%</td>
+<td>-1.73%</td>
+<td>+0.17%</td>
+<td><b>Width</b> <em>越界</em></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+</tbody></table></section></details>
+<details ><summary>客户 158　低强度<span>上限 +0.01294　Full +0.01294　Width +0.01294</span></summary><section>
+<p>候选输入量与已等待时间　A · 88 token / 3.95 ms　B · 94 token / 3.94 ms　C · 90 token / 3.92 ms<br>D 池　2 / 0 / 1 / 否</p>
+<table><thead><tr><th>本步延后</th><th>Δ回报</th><th>E2E</th><th>P99</th><th>活跃 TPS</th><th>TTFT</th><th>TPOT</th><th>选择与约束</th></tr></thead><tbody>
+<tr class="chosen"><td>B + C</td><td>+0.01294</td>
+<td>-1.50%</td>
+<td>-3.07%</td>
+<td>+0.00%</td>
+<td>-3.02%</td>
+<td>+0.01%</td>
+<td><b>Full</b> <b>Width</b> </td></tr>
+<tr class="win "><td>C</td><td>+0.01294</td>
+<td>-1.50%</td>
+<td>-3.07%</td>
+<td>+0.00%</td>
+<td>-3.02%</td>
+<td>+0.01%</td>
+<td>最优 </td></tr>
+<tr class=""><td>B</td><td>+0.00825</td>
+<td>-1.51%</td>
+<td>+0.00%</td>
+<td>-0.00%</td>
+<td>-3.03%</td>
+<td>-0.00%</td>
+<td></td></tr>
+<tr class=""><td>A + B</td><td>+0.00549</td>
+<td>-1.01%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-2.01%</td>
+<td>-0.01%</td>
+<td></td></tr>
+<tr class=""><td>A + C</td><td>+0.00546</td>
+<td>-1.00%</td>
+<td>-0.00%</td>
+<td>+0.00%</td>
+<td>-2.01%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>全部放行</td><td>+0.00000</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td>+0.00%</td>
+<td></td></tr>
+<tr class=""><td>A</td><td>-0.01269</td>
+<td>-0.50%</td>
+<td>+3.14%</td>
+<td>-2.74%</td>
+<td>-0.99%</td>
+<td>-0.00%</td>
+<td><em>越界</em></td></tr>
+</tbody></table></section></details>
+</html>

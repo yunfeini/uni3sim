@@ -1,0 +1,5 @@
+split,role,events,eligible,beta_start,beta_end,teacher_kl
+round1,prefill,16,9,4.0,32.0,0.0029442180443233954
+round1,decode,187,120,4.0,2.0,0.0016731508536703622
+round2,prefill,61,49,32.0,4.0,0.001246461319612545
+round2,decode,275,146,2.0,0.5,0.0022741330941399313

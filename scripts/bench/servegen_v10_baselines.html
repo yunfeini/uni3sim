@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServeGen V10 · 外部调度对照</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.55 system-ui,sans-serif;margin:0;background:#f4f7fa;color:#17354a}
+main{margin:28px auto;max-width:1330px;padding:0 20px}h1{font-size:1.75em;margin:4px 0}h2{font-size:1.15em;margin:0}
+p{color:#486376;margin:6px 0 12px}small{font-weight:600;color:#176e70;letter-spacing:.1em}
+nav,header{display:flex;gap:12px;align-items:end;flex-wrap:wrap}label{font-size:13px;color:#365369}
+select,button{border:1px solid #bbcbd7;color:inherit;background:white;border-radius:5px;padding:6px;font:inherit;display:block;min-height:36px}
+button{cursor:pointer;padding:4px 14px;color:#0c5c66}#count{margin-left:auto;font-weight:bold}
+section{margin:20px 0;border:1px solid #d8e3eb;border-radius:10px;padding:16px;background:white}
+div{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{text-align:right;padding:7px 10px;border-bottom:1px solid #e5edf3}th{font-weight:600;font-size:13px;color:#476375;background:#f5f8fb}
+td:first-child,th:first-child{text-align:left}#summary tr:first-child{font-weight:700;background:#ecf4fc}
+td.up{background:#e3f4ef;color:#08644c}td.down{background:#fcebe7;color:#a2351f}td.flat{color:#617685}
+tbody tr:hover{outline:1px solid #8cabbd;outline-offset:-1px}
+#detail{max-height:520px}#detail th{position:sticky;top:0}header{align-items:center}header label{margin-left:auto}
+</style>
+<main>
+<small>UNI3SIM　/　SERVEGEN V10</small>
+<h1>冻结策略在 BurstGPT 和 Azure 上的表现</h1>
+<p>每组 24 个请求。Q2 将同一请求流按轮询拆分到两个独立副本。每个来源只有两个窗口，P99 接近单批最大值。</p>
+<nav id="filters">
+<label>来源<select id="dataset"><option value="">全部来源</option><option value="burstgpt">BurstGPT 合并</option><option value="burstgpt2_full">BurstGPT2</option><option value="burstgpt3_full">BurstGPT3</option><option value="azure_full">Azure</option></select></label>
+<label>部署<select id="scenario"><option value="">全部部署</option><option value="pd_disagg">PD 分离</option><option value="colocated">PD 共置</option></select></label>
+<label>队列数<select id="queues"><option value="">全部队列</option><option value="1">Q1</option><option value="2">Q2</option></select></label>
+<label>负载<select id="load"><option value="">全部负载</option><option value="low">低负载</option><option value="high">高负载</option></select></label>
+<label>窗口起点<select id="start"><option value="">两个窗口</option><option>1000</option><option>1500</option></select></label>
+<label>变化容差<select id="limit"><option value=".5">0.5%</option><option value="1" selected>1%</option><option value="2">2%</option></select></label>
+<button id="reset">重置</button><span id="count"></span>
+</nav>
+<section>
+<h2>调度策略对照</h2>
+<p>左侧为各策略逐组等权均值，单位为 ms 和输出 token/s。右侧为 V10 相对该行策略的逐组百分比均值。绿色表示 V10 改善，红色表示退化。</p>
+<div><table>
+<thead><tr><th>策略</th><th>平均 E2E ↓</th><th>P99 ↓</th><th>吞吐 ↑</th><th>平均 TTFT ↓</th><th>平均 TPOT ↓</th><th>Δ 平均</th><th>Δ P99</th><th>Δ 吞吐</th><th>Δ TPOT</th><th>好 / 平 / 差 / 取舍</th></tr></thead>
+<tbody id="summary"></tbody></table></div>
+<p>好或差表示三项主指标至少一项超过容差且没有反向超限，平表示三项都在容差内，取舍表示改善和退化同时超过容差。颜色按数值方向标记。TTFT 和 TPOT 供参考。</p>
+</section>
+<section>
+<header><h2>逐组对照</h2><label>对照策略<select id="reference"></select></label></header>
+<p>同一行复用相同请求流。Δ 回报为 V10 减去对照的原始仿真回报，正值较好。</p>
+<div id="detail"><table><thead><tr><th>来源</th><th>起点</th><th>部署</th><th>队列</th><th>负载</th><th>Δ 平均</th><th>Δ P99</th><th>Δ 吞吐</th><th>Δ TPOT</th><th>Δ 回报</th><th>判定</th></tr></thead><tbody id="pairs"></tbody></table></div>
+</section>
+<p>固定短任务策略沿用 V10 的阶段成本和剩余长度估计器，始终选择预计短任务。V6 为改写前的策略。SJF 和 SRPT 采用仿真器的在线预测。结果仅反映本组仿真。</p>
+</main>
+<script>
+const data = __ROWS__;
+const el = id => document.getElementById(id);
+const names = {joint:"V10",fcfs:"FCFS",sjf:"SJF",srpt:"SRPT",uniboost:"UniBoost",split_ppo:"V6",phase:"固定短任务"};
+const sources = {azure_full:"Azure",burstgpt2_full:"BurstGPT2",burstgpt3_full:"BurstGPT3"};
+const cols = ["dataset","start","scenario","queues","load"];
+const metrics = ["e2e_mean_s","e2e_p99_s","output_token_throughput_per_s","ttft_mean_s","tpot_mean_s"];
+const refs = Object.keys(names).slice(1);
+el("reference").innerHTML = refs.map(key=>'<option value="'+key+'">'+names[key]+'</option>').join("");
+el("reference").value = "uniboost";
+const mean = xs => xs.reduce((a,b)=>a+b,0)/xs.length;
+const delta = (v,b) => [...metrics.slice(0,3),"tpot_mean_s"].map(m=>100*(v[m]/b[m]-1));
+const signed = (n,d) => (Math.abs(n)<.5*10**(-d) ? "0" : (n>0?"+":"")+n.toFixed(d));
+function cells(ds){
+  return ds.map((x,i)=>{
+    const val = (i===2?x:-x);
+    const cls = Math.abs(val)<.005?"flat":val>0?"up":"down";
+    return '<td class="'+cls+'">'+signed(x,2)+'%</td>';
+  }).join("");
+}
+function outcome(ds,tol){
+  const gains=[-ds[0],-ds[1],ds[2]];
+  const good=Math.max(...gains)>tol, bad=Math.min(...gains)<-tol;
+  return good ? (bad?3:0) : (bad?2:1);
+}
+function render(){
+  const map=new Map(), tol=Number(el("limit").value);
+  for (const r of data){
+    if(!cols.every(k=>{const v=el(k).value;return !v || String(r[k])===v || (v==="burstgpt" && r.dataset.startsWith(v))}))continue;
+    const key=cols.map(k=>r[k]).join("|");
+    if(!map.has(key))map.set(key,{});
+    map.get(key)[r.policy]=r;
+  }
+  const rows=Array.from(map.values());
+  el("count").textContent=rows.length+" 组配对";
+  el("summary").innerHTML=Object.keys(names).map(p=>{
+    const vals=metrics.map((m,i)=>'<td>'+(mean(rows.map(g=>g[p][m]))*(i===2?1:1000)).toFixed(2)+'</td>').join("");
+    const diffs=rows.map(g=>delta(g.joint,g[p]));
+    const counts=[0,0,0,0];
+    for (const d of diffs) counts[outcome(d,tol)]++;
+    const relative=p==="joint"?'<td colspan="5">本轮参照</td>':cells([0,1,2,3].map(i=>mean(diffs.map(d=>d[i]))))+'<td>'+counts.join(" / ")+'</td>';
+    return '<tr><td>'+names[p]+'</td>'+vals+relative+'</tr>';
+  }).join("");
+  el("pairs").innerHTML=rows.map(g=>{
+    const v=g.joint,b=g[el("reference").value],ds=delta(v,b);
+    const fields=[sources[v.dataset],v.start,v.scenario==="pd_disagg"?"分离":"共置","Q"+v.queues,v.load==="low"?"低":"高"];
+    return '<tr><td>'+fields.join('</td><td>')+'</td>'+cells(ds)+'<td>'+signed(v.reward-b.reward,6)+'</td><td>'+["好","平","差","取舍"][outcome(ds,tol)]+'</td></tr>';
+  }).join("");
+}
+el("reset").onclick=()=>{cols.forEach(k=>el(k).value="");el("limit").value="1";el("reference").value="uniboost";render()};
+el("filters").onchange=render;
+el("reference").onchange=render;
+render();
+</script>
+</html>
